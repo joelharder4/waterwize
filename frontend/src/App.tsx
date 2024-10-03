@@ -18,9 +18,12 @@ const App: React.FC = () => {
         These pollutants can come in many forms, including air emissions and
         industrial wastewater discharge. But, where do these impacts come from?
         What kind of impact occurs when many pollutants are impacting a single
-        body of water? And what can be done to minimize the impact? Waterwize
-        gives anyone the opportunity to explore these factors at their own pace
-        with the use of various features such as:
+        body of water? And what can be done to minimize the impact? With its
+        intuitive interface and data-driven insights, WaterWize will attract
+        environmental scientists, regulators, and concerned citizens looking to
+        make a positive environmental impact. Waterwize gives anyone the
+        opportunity to explore these factors at their own pace with the use of
+        various features such as:
       </p>
       <ul>
         <li>
