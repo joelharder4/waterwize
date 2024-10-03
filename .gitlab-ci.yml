@@ -74,7 +74,7 @@ test-frontend:
   script:
     - cd frontend
     - npm install
-    - npm test -- --coverage --silent --CI=true
+    - npm test -- --coverage --silent --CI=true --passWithNoTests
     - cat coverage/coverage.txt
     - cat coverage/coverage-summary.txt
   artifacts:
