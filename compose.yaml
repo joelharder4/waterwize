@@ -32,6 +32,7 @@ services:  # Defines the services that make up the application
       - mariadb_data:/var/lib/mysql  # Maps 'mariadb_data' volume to the data directory of MySQL
     networks:  # Network the MySQL service is connected to
       - backend-database  # Network for communicating with the Spring service
+      - fetcher-database  # Network for communication with the python fetcher
     ports:
       - "3306:3306"  # Exposes port 3306 on the host and maps it to port 3306 in the container
 
@@ -51,10 +52,18 @@ services:  # Defines the services that make up the application
 
   fetcher: # The Python data service
     build: ./fetcher # Builds the Docker image from the Dockerfile in the './fetcher' directory
+    depends_on:
+      - database # The fetcher service depends on the database service
     ports:
       - "8000:8000" # Exposes port 8000 on the host and maps it to port 8000 in the container
+    environment:  # Environment variables for the Spring application
+      - DB_ADDRESS=jdbc:mysql://database:3306  # JDBC URL for the MySQL database, 'mysql' is the service name in docker-compose
+      - DB_DATABASE=template_db  # The name of the database to use
+      - DB_USER=root  # The username for the database
+      - DB_PASSWORD=pwd  # The password for the database
     networks:
       - fetcher-frontend # Network for communicating with the frontend service
+      - fetcher-database # Network for communicating with the database service
       - fetcher-backend # Network for communication with the backend service
 
 volumes:
@@ -65,3 +74,4 @@ networks: # Defines the networks used by the services
   backend-frontend: # Network used by the backend and frontend services
   fetcher-frontend: # Network used by the fetcher and frontend services
   fetcher-backend: # Network used by the fetcher and backend services
+  fetcher-database: # Network used by the fetcher and database services

@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException
 import requests
 import json
 from pydantic import BaseModel
+from database import get_db
 
 app = FastAPI()
 
@@ -75,6 +76,12 @@ def fetcher():
         return {"Successfully added!"}
     return {"Error adding"}
 
+@app.get("/dbtest")
+def dbtest():
+    with get_db() as db:
+        db.execute(f"INSERT INTO notes (text, dueDate) VALUES (?, ?)", ("test note", "2025-06-19"))
+        db.execute("SELECT * FROM notes")
+        return db.fetchall()
 
 # if __name__ == "__main__":
 #    fetcher()

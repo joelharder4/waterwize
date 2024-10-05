@@ -10,8 +10,8 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 # RUN pip install fastapi
 
-# Copy the Python script file into the container
-COPY main.py .
+# Copy the Python scripts into the container
+COPY . .
 
 EXPOSE 8000
 

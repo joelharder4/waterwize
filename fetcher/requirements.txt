@@ -1,3 +1,4 @@
 fastapi[standard] == 0.115.0
-uvicorn==0.18.0
+uvicorn == 0.18.0
 requests
+mariadb
