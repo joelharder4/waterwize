@@ -1,24 +1,42 @@
-import mariadb
-import sys
+import mysql.connector
+from contextlib import contextmanager
 import os
 
-try:
-    # environment variables are created in the docker-compose file
-    conn = mariadb.connect(
-        user=os.getenv('DB_USER'),
-        password=os.getenv('DB_PASSWORD'),
-        host=os.getenv('DB_ADDRESS'),
-        port=3306,
-        database=os.getenv('DB_DATABASE')
-    )
-except mariadb.Error as e:
-    print(f"Error connecting to MariaDB Platform: {e}")
-    sys.exit(1)
+# Extract connection parameters from environment variables
+db_url = os.getenv('DB_ADDRESS')
 
+# Parse the URL (or use os.environ if set as env variables)
+config = {
+    'user': os.getenv('DB_USER'),
+    'password': os.getenv('DB_PASSWORD'),
+    'host': os.getenv('DB_HOST'),  # matches the service name in docker-compose.yml
+    'database': os.getenv('DB_DATABASE'),
+    'port': 3306,
+    'charset': 'utf8mb4',
+    'collation': 'utf8mb4_unicode_ci', # the default collation, utf8mb4_0900_ai_ci is not supported by the db
+}
 
-def get_db():
-    cur = conn.cursor()
+# resusable context manager for the database connection and cursor
+@contextmanager
+def get_db(autoCommit=True):
+    connection = None
+    cursor = None
     try:
-        yield cur
+        connection = mysql.connector.connect(**config, autocommit=autoCommit)
+        cursor = connection.cursor(
+            dictionary=True, # cursor returns rows as dictionaries
+            prepared=True # allows you to use '?' placeholders in queries
+        )
+        yield cursor
+        
+    except mysql.connector.Error as e:
+        print(f"Error connecting to database: {e}")
+        if connection:
+            connection.rollback()
+        
     finally:
-        cur.close()
+        if cursor:
+            cursor.close()
+        if connection:
+            connection.commit()
+            connection.close()

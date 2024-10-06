@@ -76,11 +76,12 @@ def fetcher():
         return {"Successfully added!"}
     return {"Error adding"}
 
-@app.get("/dbtest")
+@app.get("/dbexample")
 def dbtest():
+    # get_db() will yield a cursor object that can be used to interact with the database
     with get_db() as db:
-        db.execute(f"INSERT INTO notes (text, dueDate) VALUES (?, ?)", ("test note", "2025-06-19"))
-        db.execute("SELECT * FROM notes")
+        db.execute(f"INSERT INTO note (text, due_date) VALUES (?, ?)", ("test note", "2025-06-19"))
+        db.execute("SELECT * FROM note")
         return db.fetchall()
 
 # if __name__ == "__main__":

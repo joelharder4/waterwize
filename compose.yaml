@@ -57,7 +57,8 @@ services:  # Defines the services that make up the application
     ports:
       - "8000:8000" # Exposes port 8000 on the host and maps it to port 8000 in the container
     environment:  # Environment variables for the Spring application
-      - DB_ADDRESS=jdbc:mysql://database:3306  # JDBC URL for the MySQL database, 'mysql' is the service name in docker-compose
+      - DB_ADDRESS=mysql://root:pwd@database:3306/template_db
+      - DB_HOST=database # The hostname of the database service
       - DB_DATABASE=template_db  # The name of the database to use
       - DB_USER=root  # The username for the database
       - DB_PASSWORD=pwd  # The password for the database
