@@ -2,7 +2,6 @@
 FROM eclipse-temurin:21-jammy as build
 WORKDIR /workspace/app
 
-RUN apt-get update && apt-get install -y dos2unix
 
 ## Copy neccessary files for building the java project
 COPY gradlew .
@@ -14,8 +13,6 @@ COPY config/checkstyle/checkstyle.xml ./config/checkstyle/checkstyle.xml
 COPY build.gradle .
 
 COPY src src
-
-RUN find . -type f -exec dos2unix {} \;
 
 ## Ensure the Gradle Wrapper script is executable
 RUN chmod +x ./gradlew
