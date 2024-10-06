@@ -8,7 +8,6 @@ api_key = "pnz6reppF5ZHxlPJbFUboYzc-wqqD8hiekv84tmM9NWgSZ_gl9uXag"
 def get_data():
     try:
         connection = http.client.HTTPSConnection(host)
-
         headers = {
             'Apikey': api_key
         }
