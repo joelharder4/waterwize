@@ -62,12 +62,4 @@ const App: React.FC = () => {
   );
 };
 
-// const App: React.FC = () => {
-//   return (
-//     <div className="App">
-//       <h1>TODO Notes Application</h1>
-//     </div>
-//   );
-// };
-
 export default App;
