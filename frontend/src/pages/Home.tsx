@@ -13,7 +13,7 @@ const Home: React.FC = () => {
                 backgroundSize: "cover",
                 overflowX: "hidden",
             }}>
-                <div style={{margin: "10px 15vw"}}>
+                <div style={{margin: "5vh 10vw"}}>
                     {/* logo here */}
                     <h1 style={{color: "white", fontSize: "64px"}}>WaterWize</h1>
                 </div>
