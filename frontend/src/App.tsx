@@ -1,10 +1,15 @@
 import React from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import Home from "./pages/Home.tsx";
 
 const App: React.FC = () => {
   return (
-    <Home />
+    <Routes>
+      <Route path="/">
+        <Route index element={<Home />} />
+      </Route>
+    </Routes>
+    
 
 
     // <div>
