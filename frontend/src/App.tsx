@@ -5,7 +5,7 @@ const App: React.FC = () => {
   return (
     <Home />
 
-    
+
     // <div>
     //   <h1>WaterWize</h1>
     //   <p>This is a placeholder for the future WaterWize App</p>
