@@ -35,3 +35,7 @@ code {
 .App-link {
   color: #61dafb;
 }
+
+::-webkit-scrollbar {
+  display: none;
+}
