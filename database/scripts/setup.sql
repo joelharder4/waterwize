@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS Air_Emissions_By_Site (
     no_of_exceedances INT,
     quantity_minimum DECIMAL(20, 10),
     quantity_maximum DECIMAL(20, 10),
-    facility_action VARCHAR(100),
+    facility_action VARCHAR(1000),
     ministry_action VARCHAR(100),
     air_dispersion_modeling TEXT
 );
@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS Industrial_Wastewater_By_Facility (
     works_name VARCHAR(255),
     company_code VARCHAR(20),
     municipality VARCHAR(255),
-    sample_date DATE,
+    sample_date VARCHAR(255),
     control_point_name VARCHAR(255),
     control_point_id VARCHAR(50),
     parameter_name VARCHAR(255),
@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS Stream_Water_Quality (
     time_hh_mm TIME,
     field_no VARCHAR(50),
     remark_code VARCHAR(50),
-    result DECIMAL(10, 2),
+    result VARCHAR(255),
     valuqualifi VARCHAR(20),
     units VARCHAR(100),
     analmethod VARCHAR(50)
