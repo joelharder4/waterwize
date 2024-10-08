@@ -10,7 +10,8 @@ const ChevronDown = ({ size = 24, color = 'black', className = '' }) => {
       height={size}
       className={className}
     >
-      <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
+        {/* credit to chatGPT for the svg path */}
+        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
     </svg>
   );
 };
