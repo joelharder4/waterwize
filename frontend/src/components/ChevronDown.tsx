@@ -1,6 +1,12 @@
 import React from 'react';
 
-const ChevronDown = ({ size = 24, color = 'black', className = '' }) => {
+interface ChevronDownProps {
+    size?: number,
+    color?: string,
+    className?: string,
+}
+
+const ChevronDown: React.FC<ChevronDownProps> = ({ size = 24, color = 'black', className = '' }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
