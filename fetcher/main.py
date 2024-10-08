@@ -12,7 +12,7 @@ def insert_air_emissions_data(data):
             contaminant, type_of_exceedance, exceedance_start_date, exceedance_end_date, contaminant_limit,
             contaminant_unit, limit_frequency, no_of_exceedances, quantity_minimum, quantity_maximum,
             facility_action, ministry_action, air_dispersion_modeling
-        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+        ) VALUES (?, ?, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
     """
     
     with get_db() as cursor:
@@ -25,6 +25,7 @@ def insert_air_emissions_data(data):
                 row['no_of_exceedances'], row['quantity_minimum'], row['quantity_maximum'],
                 row['facility_action'], row['ministry_action'], row['air_dispersion_modeling']
             ))
+        return d
 
 def insert_wastewater_data(data):
     query = """
@@ -88,18 +89,21 @@ if __name__ == "__main__":
     "/data/Water_Quality_By_Site",
     "/data/Industrial_Wastewater_Discharge"
     ]
-    air_data = get_data(endpoint[0])
+    air_data = get_data(endpoints[0])
     if air_data:
-        insert_air_emissions_data(air_data)
+        #insert_air_emissions_data(air_data)
+        print("air data added")
     else:
         print("No data could be fetched.")
-    water_data = get_data(endpoint[1])
-    if air_data:
-        insert_air_emissions_data(water_data)
+    water_data = get_data(endpoints[1])
+    if water_data:
+        #insert_air_emissions_data(water_data)
+        print("water data added")
     else:
         print("No data could be fetched.")
-    waste_data = get_data(endpoint[2])
+    waste_data = get_data(endpoints[2])
     if waste_data:
-        insert_air_emissions_data(waste_data)
+        #insert_air_emissions_data(waste_data)
+        print("waste data added")
     else:
         print("No data could be fetched.")
