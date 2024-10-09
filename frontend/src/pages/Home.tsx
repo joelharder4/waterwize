@@ -29,7 +29,7 @@ const Home: React.FC = () => {
                 </div>
 
                 <p style={{marginLeft: "10vw", marginTop: "55vh", fontSize: "30px", width: "45%", fontFamily: "merriweather-sans, sans-serif"}}>
-                    Water quality is a major concern for many people. We provide a simple, intuitive way for anyone to view the correlation between Industrial wastewater, air pollution and water quality.
+                    Water quality is a serious concern. We provide a simple, intuitive way for anyone to view the correlation between Industrial wastewater, air pollution and water quality.
                 </p>
 
                 <div style={{ bottom: "15px", position: "absolute", width: "100%"}}>
@@ -43,7 +43,7 @@ const Home: React.FC = () => {
             </div>
 
             <div style={{width: "full", minHeight: "95vh"}}>
-                <h1 ref={mapRef} style={{textAlign: "center", marginTop: "7vh", fontSize: "68px", fontFamily: "Lato, serif", fontWeight: "600", fontStyle: "semibold", color: "grey"}}>Interactive Map</h1>
+                <h1 ref={mapRef} style={{textAlign: "center", marginTop: "7vh", fontSize: "68px", fontFamily: "Lato, sans-serif", fontWeight: "600", fontStyle: "semibold", color: "grey"}}>Interactive Map</h1>
 
                 <div style={{
                     width: "70vw",
