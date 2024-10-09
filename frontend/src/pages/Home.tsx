@@ -16,15 +16,16 @@ const Home: React.FC = () => {
                 minHeight: "100vh",
                 margin: "0",
                 backgroundImage: 'url("/images/no-swimming.png")',
+                backgroundAttachment: "fixed",
                 backgroundRepeat: "no-repeat",
                 backgroundSize: "cover",
                 overflowX: "hidden",
-                color: "white", // text colour
+                color: "white",
                 boxShadow: "0 0 10px 4px black"
             }}>
-                <div style={{margin: "5vh 10vw"}}>
-                    {/* logo here */}
-                    <h1 style={{fontSize: "68px", fontFamily: "Lato, serif", fontWeight: "600", fontStyle: "semibold"}}>WaterWize</h1>
+                <div style={{paddingTop: "5vh", width: "100vw", display: "flex", alignItems: "center", justifyContent: "center", gap: "20px"}}>
+                    <img src="/images/logo.png" alt="WaterWize Logo" style={{width: "128px", height: "128px"}}/>
+                    <h1 style={{fontSize: "128px", fontFamily: "Lato, sans-serif", fontWeight: "600", fontStyle: "semibold", margin: "0"}}>WaterWize</h1>
                 </div>
 
                 <p style={{marginLeft: "10vw", marginTop: "55vh", fontSize: "30px", width: "45%", fontFamily: "merriweather-sans, sans-serif"}}>
@@ -41,8 +42,8 @@ const Home: React.FC = () => {
                 </div>
             </div>
 
-            <div style={{width: "full", minHeight: "100vh"}}>
-                <h1 ref={mapRef} style={{textAlign: "center", marginTop: "10vh", fontSize: "68px", fontFamily: "Lato, serif", fontWeight: "600", fontStyle: "semibold", color: "grey"}}>Interactive Map</h1>
+            <div style={{width: "full", minHeight: "95vh"}}>
+                <h1 ref={mapRef} style={{textAlign: "center", marginTop: "7vh", fontSize: "68px", fontFamily: "Lato, serif", fontWeight: "600", fontStyle: "semibold", color: "grey"}}>Interactive Map</h1>
 
                 <div style={{
                     width: "70vw",
@@ -50,6 +51,7 @@ const Home: React.FC = () => {
                     height: "70vh",
                     marginLeft: "auto",
                     marginRight: "auto",
+                    marginBottom: "5vh",
                     boxShadow: "0 0 10px 4px #D0E3FF",
                 }}>
                     {/* map goes here */}
