@@ -10,19 +10,24 @@ const TimePeriodSelector = () => {
     const [endDate, setEndDate] = useState<Date | null>(null);
 
     return (
+
         <Box
-        display="flex"
-        justifyContent="center"  
-        alignItems="center" 
-        margin="auto"
-        width="50%"
-        flexDirection="row"
-        >
-        <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <DatePicker label="Start Date" maxDate={endDate || undefined} value={startDate} onChange={(newStartDate: Date | null) => setStartDate(newStartDate)}/>
-            <div style={{padding: "2vw"}}>To</div>
-            <DatePicker label="End Date" minDate={startDate || undefined} value={endDate} onChange={(newEndDate: Date | null) => setEndDate(newEndDate)}/>
-        </LocalizationProvider>
+            display="flex"
+            justifyContent="center"  
+            alignItems="center" 
+            margin="auto"
+            width="50%"
+            flexDirection="column">
+            <p style={{textAlign: 'center'}}>Filter By Time Period</p>
+            <Box 
+                display="flex" 
+                alignItems = "center">
+                <LocalizationProvider dateAdapter={AdapterDateFns}>
+                        <DatePicker label="Start Date" maxDate={endDate || undefined} value={startDate} onChange={(newStartDate: Date | null) => setStartDate(newStartDate)}/>
+                        <div data-testid="date-to" style={{padding: "2vw"}}>To</div>
+                        <DatePicker label="End Date" minDate={startDate || undefined} value={endDate} onChange={(newEndDate: Date | null) => setEndDate(newEndDate)}/>
+                </LocalizationProvider>
+            </Box>
         </Box>
     )
 
