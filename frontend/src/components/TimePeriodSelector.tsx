@@ -23,9 +23,9 @@ const TimePeriodSelector = () => {
                 display="flex" 
                 alignItems = "center">
                 <LocalizationProvider dateAdapter={AdapterDateFns}>
-                        <DatePicker label="Start Date" maxDate={endDate || undefined} value={startDate} onChange={(newStartDate: Date | null) => setStartDate(newStartDate)}/>
+                        <DatePicker label="Start Date" format="yyyy/MM/dd" maxDate={endDate || undefined} value={startDate} onChange={(newStartDate: Date | null) => setStartDate(newStartDate)}/>
                         <div data-testid="date-to" style={{padding: "2vw"}}>To</div>
-                        <DatePicker label="End Date" minDate={startDate || undefined} value={endDate} onChange={(newEndDate: Date | null) => setEndDate(newEndDate)}/>
+                        <DatePicker label="End Date" format="yyyy/MM/dd" minDate={startDate || undefined} value={endDate} onChange={(newEndDate: Date | null) => setEndDate(newEndDate)}/>
                 </LocalizationProvider>
             </Box>
         </Box>
