@@ -1,6 +1,7 @@
 import mysql.connector
 from contextlib import contextmanager
 import os
+from time import sleep
 
 # Extract connection parameters from environment variables
 db_url = os.getenv('DB_ADDRESS')
@@ -21,8 +22,20 @@ config = {
 def get_db(autoCommit=True):
     connection = None
     cursor = None
+    triesRemaining = 3
+    while triesRemaining > 0:
+        try:
+            connection = mysql.connector.connect(**config, autocommit=autoCommit)
+        except:
+            triesRemaining -= 1
+            print(f"Failed to connect to the database. {triesRemaining} tries remaining...")
+            sleep(5)
+    
+    if not connection:
+        print("Failed to connect to the database.")
+        return
+    
     try:
-        connection = mysql.connector.connect(**config, autocommit=autoCommit)
         cursor = connection.cursor(
             dictionary=True, # cursor returns rows as dictionaries
             prepared=True # allows you to use '?' placeholders in queries
