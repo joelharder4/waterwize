@@ -6,10 +6,8 @@ WORKDIR /usr/app/
 
 COPY . .
 
-# Install FastAPI
+# Install all python dependencies
 RUN pip install -r requirements.txt
 
-EXPOSE 8000
-
-# Run fastapi instance on port 8000
+# Run the main script
 CMD ["python3","main.py"]
