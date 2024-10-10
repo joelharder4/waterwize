@@ -53,7 +53,8 @@ services:  # Defines the services that make up the application
   fetcher: # The Python data service
     build: ./fetcher # Builds the Docker image from the Dockerfile in the './fetcher' directory
     depends_on:
-      - database # The fetcher service depends on the database service
+      database:
+        condition: service_healthy
     ports:
       - "8000:8000" # Exposes port 8000 on the host and maps it to port 8000 in the container
     environment:  # Environment variables for the Spring application
