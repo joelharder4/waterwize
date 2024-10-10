@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import ChevronDown from "../components/ChevronDown.tsx";
+import Map from "../components/Map.tsx";
 
 const Home: React.FC = () => {
     const mapRef = useRef<HTMLDivElement>(null);
@@ -106,7 +107,7 @@ const Home: React.FC = () => {
                     marginBottom: "5vh",
                     boxShadow: "0 0 10px 4px #D0E3FF",
                 }}>
-                    {/* map goes here */}
+                    <Map/>
                 </div>
                 
             </div>
