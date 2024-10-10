@@ -9,14 +9,18 @@ db_url = os.getenv('DB_ADDRESS')
 config = {
     'user': os.getenv('DB_USER'),
     'password': os.getenv('DB_PASSWORD'),
-    'host': os.getenv('DB_HOST'),  # matches the service name in docker-compose.yml
+    # matches the service name in docker-compose.yml
+    'host': os.getenv('DB_HOST'),
     'database': os.getenv('DB_DATABASE'),
     'port': 3306,
     'charset': 'utf8mb4',
-    'collation': 'utf8mb4_unicode_ci', # the default collation, utf8mb4_0900_ai_ci is not supported by the db
+    # the default collation, utf8mb4_0900_ai_ci is not supported by the db
+    'collation': 'utf8mb4_unicode_ci',
 }
 
 # resusable context manager for the database connection and cursor
+
+
 @contextmanager
 def get_db(autoCommit=True):
     connection = None
@@ -24,16 +28,16 @@ def get_db(autoCommit=True):
     try:
         connection = mysql.connector.connect(**config, autocommit=autoCommit)
         cursor = connection.cursor(
-            dictionary=True, # cursor returns rows as dictionaries
-            prepared=True # allows you to use '?' placeholders in queries
+            dictionary=True,  # cursor returns rows as dictionaries
+            prepared=True  # allows you to use '?' placeholders in queries
         )
         yield cursor
-        
+
     except mysql.connector.Error as e:
         print(f"Error connecting to database: {e}")
         if connection:
             connection.rollback()
-        
+
     finally:
         if cursor:
             cursor.close()

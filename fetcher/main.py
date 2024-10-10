@@ -5,6 +5,7 @@ from database import get_db
 host = "cis-data-service.socs.uoguelph.ca"
 api_key = "pnz6reppF5ZHxlPJbFUboYzc-wqqD8hiekv84tmM9NWgSZ_gl9uXag"
 
+
 def insert_air_emissions_data(data):
     query = """
         INSERT INTO Air_Emissions_By_Site (
@@ -25,7 +26,8 @@ def insert_air_emissions_data(data):
                 row['No of Exceedances'], row['Quantity Minimum*'], row['Quantity Maximum*'],
                 row['Facility Action'], row['Ministry Action'], row['Air Dispersion Modeling']
             ))
-            
+
+
 def insert_wastewater_data(data):
     query = """
         INSERT INTO Industrial_Wastewater_By_Facility (
@@ -34,7 +36,7 @@ def insert_wastewater_data(data):
             component_type, value, unit_of_measure, regulation
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """
-    
+
     with get_db() as cursor:
         for row in data:
             cursor.execute(query, (
@@ -44,6 +46,7 @@ def insert_wastewater_data(data):
                 row['Component Type'], row['Value'], row['Unit of Measure'], row['Regulation']
             ))
 
+
 def insert_water_quality_data(data):
     query = """
         INSERT INTO Stream_Water_Quality (
@@ -51,7 +54,7 @@ def insert_water_quality_data(data):
             field_no, remark_code, result, valuqualifi, units, analmethod
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """
-    
+
     with get_db() as cursor:
         for row in data:
             cursor.execute(query, (
@@ -77,16 +80,17 @@ def get_data(endpoint):
         else:
             print(f"Error: HTTP {response.status} - {response.reason}")
             return []
-    
+
     except Exception as error:
         print(f"An error occurred: {error}")
         return []
 
+
 if __name__ == "__main__":
     endpoints = [
-    "/data/Air_Emissions_By_Site",
-    "/data/Stream_Water_Quality",
-    "/data/Industrial_Wastewater_By_Facility"
+        "/data/Air_Emissions_By_Site",
+        "/data/Stream_Water_Quality",
+        "/data/Industrial_Wastewater_By_Facility"
     ]
     air_data = get_data(endpoints[0])
     if air_data:
