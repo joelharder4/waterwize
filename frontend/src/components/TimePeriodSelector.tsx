@@ -1,0 +1,32 @@
+import React, { useState } from "react";
+import { LocalizationProvider } from "@mui/x-date-pickers";
+import {AdapterDateFns} from "@mui/x-date-pickers/AdapterDateFnsV3";
+import { DatePicker } from "@mui/x-date-pickers";
+import {Box} from "@mui/material";
+
+const TimePeriodSelector = () => {
+
+    const [startDate, setStartDate] = useState<Date | null>(null);
+    const [endDate, setEndDate] = useState<Date | null>(null);
+
+    return (
+        <Box
+        display="flex"
+        justifyContent="center"  
+        alignItems="center" 
+        margin="auto"
+        width="50%"
+        flexDirection="row"
+        >
+        <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DatePicker label="Start Date" maxDate={endDate || undefined} value={startDate} onChange={(newStartDate: Date | null) => setStartDate(newStartDate)}/>
+            <div style={{padding: "2vw"}}>To</div>
+            <DatePicker label="End Date" minDate={startDate || undefined} value={endDate} onChange={(newEndDate: Date | null) => setEndDate(newEndDate)}/>
+        </LocalizationProvider>
+        </Box>
+    )
+
+
+};
+
+export default TimePeriodSelector;
