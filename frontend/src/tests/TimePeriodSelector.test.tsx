@@ -3,8 +3,6 @@ import { fireEvent, render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
 import TimePeriodSelector from '../components/TimePeriodSelector.tsx';
-import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
-import { LocalizationProvider } from "@mui/x-date-pickers";
 
 describe("Time Period Selector Tests", () => {
 
