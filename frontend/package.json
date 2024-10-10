@@ -13,6 +13,7 @@
     "@testing-library/react": "^16.0.1",
     "@testing-library/user-event": "^14.5.2",
     "@types/jest": "^29.5.13",
+    "@types/leaflet": "^1.9.12",
     "@types/node": "^20.0.0",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.0",
@@ -27,13 +28,16 @@
     "react-router-dom": "^6.26.2"
   },
   "dependencies": {
+    "leaflet": "^1.9.4",
+    "leaflet-geosearch": "^4.0.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "@emotion/react": "^11.13.3",
     "@emotion/styled": "^11.13.0",
     "@mui/material": "^6.1.2",
     "@mui/x-date-pickers": "^7.19.0",
-    "date-fns": "^2.30.0"
+    "date-fns": "^2.30.0",
+    "react-leaflet": "^4.2.1"
   },
   "jest": {
     "collectCoverageFrom": [
@@ -52,7 +56,14 @@
           "file": "coverage-summary.txt"
         }
       ]
-    ]
+    ],
+    "transformIgnorePatterns": [
+        "<rootDir>/node_modules/(?!react-leaflet)/"
+    ],
+    "moduleNameMapper": {
+          "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/src/tests/__mocks__/fileMock.js",
+          "\\.(css|less)$": "<rootDir>/src/tests/__mocks__/fileMock.js"
+    }
   },
   "browserslist": {
     "production": [
