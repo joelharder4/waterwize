@@ -23,7 +23,7 @@ def get_db(autoCommit=True):
     connection = None
     cursor = None
     triesRemaining = 3
-    while triesRemaining > 0:
+    while triesRemaining > 0 and not connection:
         try:
             connection = mysql.connector.connect(**config, autocommit=autoCommit)
         except:
@@ -43,7 +43,7 @@ def get_db(autoCommit=True):
         yield cursor
         
     except mysql.connector.Error as e:
-        print(f"Error connecting to database: {e}")
+        print(f"Error with database connection: {e}")
         if connection:
             connection.rollback()
         
