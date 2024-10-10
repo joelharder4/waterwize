@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { LocalizationProvider } from "@mui/x-date-pickers";
-import {AdapterDateFns} from "@mui/x-date-pickers/AdapterDateFnsV3";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { DatePicker } from "@mui/x-date-pickers";
-import {Box} from "@mui/material";
+import { Box } from "@mui/material";
 
 const TimePeriodSelector = () => {
 
