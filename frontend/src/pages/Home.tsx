@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import ChevronDown from "../components/ChevronDown.tsx";
+import TimePeriodSelector from "../components/TimePeriodSelector.tsx";
 import Map from "../components/Map.tsx";
 
 const Home: React.FC = () => {
@@ -109,7 +110,7 @@ const Home: React.FC = () => {
                 }}>
                     <Map/>
                 </div>
-                
+                    <TimePeriodSelector/>
             </div>
         </div>
     );

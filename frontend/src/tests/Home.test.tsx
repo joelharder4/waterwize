@@ -14,6 +14,9 @@ describe('Home Page', () => {
         expect(screen.getByText(/between Industrial wastewater, air pollution and water quality./i)).toBeInTheDocument();
         expect(screen.getByText(/Scroll down/i)).toBeInTheDocument();
         expect(screen.getByText(/Interactive Map/i)).toBeInTheDocument();
+        expect(screen.getByLabelText(/Start Date/i)).toBeInTheDocument();
+        expect(screen.getByTestId("date-to")).toHaveTextContent("To");
+        expect(screen.getByLabelText(/End Date/i)).toBeInTheDocument();
     });
 
     test('scrolls to map section when "Scroll down" button is clicked', () => {
