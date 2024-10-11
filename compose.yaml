@@ -19,8 +19,8 @@ services:  # Defines the services that make up the application
     networks:  # Networks the Spring service is connected to
       - backend-database  # Network for communicating with MySQL
       - backend-frontend  # Network for communicating with the React service
-      - fetcher-backend # Network for communication with the fetcher
     #command: /bin/sh -c "while true; do sleep 3600; done"
+  
   database:  # The MySQL database service
     build: ./database  # Builds the Docker image from the Dockerfile in the './mysql' directory
     #Environment Variables: Used to configure the MySQL server, like setting the root password (MYSQL_ROOT_PASSWORD) and specifying the database to create at startup (MYSQL_DATABASE).
@@ -30,8 +30,15 @@ services:  # Defines the services that make up the application
     #Volumes: volumes: - mariadb_data:/var/lib/mysql mounts the named volume mariadb_data to /var/lib/mysql inside the container, providing persistent storage for the database.
     volumes:  # Persistent storage for the MySQL database
       - mariadb_data:/var/lib/mysql  # Maps 'mariadb_data' volume to the data directory of MySQL
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 3
     networks:  # Network the MySQL service is connected to
       - backend-database  # Network for communicating with the Spring service
+      - fetcher-database  # Network for communication with the python fetcher
     ports:
       - "3306:3306"  # Exposes port 3306 on the host and maps it to port 3306 in the container
 
@@ -45,17 +52,24 @@ services:  # Defines the services that make up the application
       - WATCHPACK_POLLING=true # Enables React hot reloading (thanks Daniel Wang)
     networks: # Network the React service is connected to
       - backend-frontend # Network for communicating with the Spring service
-      - fetcher-frontend # Network for communicating with the fetcher service
     volumes:
       - ./frontend/src/:/usr/src/app/src/
 
   fetcher: # The Python data service
     build: ./fetcher # Builds the Docker image from the Dockerfile in the './fetcher' directory
+    depends_on:
+      database:
+        condition: service_healthy
     ports:
       - "8000:8000" # Exposes port 8000 on the host and maps it to port 8000 in the container
+    environment:  # Environment variables for the Spring application
+      - DB_ADDRESS=mysql://root:pwd@database:3306/template_db
+      - DB_HOST=database # The hostname of the database service
+      - DB_DATABASE=template_db  # The name of the database to use
+      - DB_USER=root  # The username for the database
+      - DB_PASSWORD=pwd  # The password for the database
     networks:
-      - fetcher-frontend # Network for communicating with the frontend service
-      - fetcher-backend # Network for communication with the backend service
+      - fetcher-database # Network for communicating with the database service
 
 volumes:
   mariadb_data: # Defines a named volume 'mariadb_data' for the MySQL service to use for data persistence
@@ -63,5 +77,4 @@ volumes:
 networks: # Defines the networks used by the services
   backend-database: # Network used by the backend and database services
   backend-frontend: # Network used by the backend and frontend services
-  fetcher-frontend: # Network used by the fetcher and frontend services
-  fetcher-backend: # Network used by the fetcher and backend services
+  fetcher-database: # Network used by the fetcher and database services
