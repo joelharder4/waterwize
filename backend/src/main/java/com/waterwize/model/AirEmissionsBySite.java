@@ -12,7 +12,7 @@ import java.util.Date;
  * Represents air emissions data for a specific site.
  */
 @Entity
-@Table(name = "Air_Emission_By_Site")
+@Table(name = "Air_Emissions_By_Site")
 public class AirEmissionsBySite {
     @Id
     private int id;

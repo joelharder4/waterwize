@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 /**
  * Service class for managing stream water quality data.
  */
+@Service
 public class StreamWaterQualityService {
     private StreamWaterQualityRepository repository;
 

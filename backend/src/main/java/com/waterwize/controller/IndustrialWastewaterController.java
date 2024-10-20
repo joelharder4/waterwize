@@ -25,7 +25,7 @@ public class IndustrialWastewaterController {
     /**
      * Retrieves a list of all indsutrail waste water records.
      */
-    @GetMapping("/industrial-wastewater")
+    @GetMapping("/api/wastewater/industrial-wastewater")
     public List<IndustrialWastewaterByFacility> getAllIndustrialWasterWater() {
         return service.getAllIndustrialWasterWater();
     }

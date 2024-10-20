@@ -25,7 +25,7 @@ public class StreamWaterQualityController {
     /*
      * Retrieves a list of all stream water waulity records.
      */
-    @GetMapping("/stream-water-quality")
+    @GetMapping("/api/waterquality/stream-water-quality")
     public List<StreamWaterQuality> getAllStreamWaterQuality() {
         return service.getAllStreamWaterQuality();
     }

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 /**
  * Service class for managing industrial wastewater data.
  */
+@Service
 public class IndustrialWastewaterService {
     private IndustrialWastewaterRepository repository;
 

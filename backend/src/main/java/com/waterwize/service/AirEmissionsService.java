@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 /**
  * Service class for managing air emissions data.
  */
+@Service
 public class AirEmissionsService {
     private AirEmissionsRepository repository;
 
