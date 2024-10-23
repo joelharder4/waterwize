@@ -9,7 +9,18 @@ COPY . .
 # Install all python dependencies
 RUN pip install -r requirements.txt
 
+COPY waterwize-cron /etc/cron.d/waterwize-cron
+
+# Give execution rights on the cron job
+RUN chmod 0644 /etc/cron.d/waterwize-cron
+
+# Apply cron job
+RUN crontab /etc/cron.d/waterwize-cron
+
+# Create a log file to store the output from the cron job
+RUN touch /var/log/cron.log
+
 EXPOSE 8000
 
 # Run the main script
-CMD ["python3","main.py"]
+CMD ["python3","main.py"] cron && tail -f /var/log/cron.log
