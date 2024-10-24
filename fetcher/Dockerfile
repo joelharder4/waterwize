@@ -7,7 +7,7 @@ WORKDIR /usr/app/
 COPY . .
 
 # Install all python dependencies
-RUN pip install -r requirements.txt && apt-get -y install cron
+RUN pip install -r requirements.txt && apt-get update && apt-get -y install cron
 
 COPY waterwize-cron /etc/cron.d/waterwize-cron
 
@@ -23,4 +23,4 @@ RUN touch /var/log/cron.log
 EXPOSE 8000
 
 # Run the main script
-CMD ["/bin/sh", "-c", "cron && python3 /usr/app/fetcher/main.py && tail -f /var/log/cron.log"]
+CMD python3 main.py && cron && tail -f /var/log/cron.log

@@ -1,1 +1,1 @@
-0 0 * * * /usr/bin/python3 /usr/app/fetcher/main.py >> /var/log/cron.log 2>&1
+0 0 * * * DB_ADDRESS=mysql://root:pwd@database:3306/template_db DB_HOST=database DB_DATABASE=template_db DB_USER=root DB_PASSWORD=pwd /usr/local/bin/python3 /usr/app/main.py >> /var/log/cron.log 2>&1
