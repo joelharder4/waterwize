@@ -6,60 +6,110 @@ host = "cis-data-service.socs.uoguelph.ca"
 api_key = "pnz6reppF5ZHxlPJbFUboYzc-wqqD8hiekv84tmM9NWgSZ_gl9uXag"
 
 def insert_air_emissions_data(data):
-    query = """
-        INSERT INTO Air_Emissions_By_Site (
-            id, last_updated, facility_owner, site_address, site_municipality, sector, district,
-            contaminant, type_of_exceedance, exceedance_start_date, exceedance_end_date, contaminant_limit,
-            contaminant_unit, limit_frequency, no_of_exceedances, quantity_minimum, quantity_maximum,
-            facility_action, ministry_action, air_dispersion_modeling
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    query_sites = """
+        INSERT INTO site (
+            id, last_updated, owner, address, municipality,
+            district, sector
+        ) VALUES (?, ?, ?, ?, ?, ?, ?)
     """
 
+    query_exceedances = """
+        INSERT INTO exceedance (
+            id, site_id, exceedance_type, start_date, end_date, contaminant,
+            contaminant_limit, contaminant_unit, limit_frequency, number_of_exceedances,
+            quantity_minimum, quantity_maximum, internal_action, external_action,
+            air_dispersion_modeling
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """
+
+    print("There are ", len(data), " row of the air emissions data.")
+    site_id = 1;
     with get_db() as cursor:
         for row in data:
-            cursor.execute(query, (
-                row['id'], row['last_updated'], row['\ufeffFacility Owner'], row['Site Address'],
-                row['Site Municipality'], row['Sector'], row['District'], row['Contaminant'],
-                row['Type of Exceedance'], row['Exceedance Start Date'], row['Exceedance End Date'],
+            cursor.execute(query_sites, (
+                site_id, row['last_updated'], row['\ufeffFacility Owner'], row['Site Address'],
+                row['Site Municipality'], row['District'], row['Sector']
+            ))
+
+            cursor.execute(query_exceedances, (
+                row['id'], site_id, row['Type of Exceedance'],
+                row['Exceedance Start Date'], row['Exceedance End Date'], row['Contaminant'],
                 row['Contaminant Limit'], row['Contaminant Unit'], row['Limit Frequency'],
                 row['No of Exceedances'], row['Quantity Minimum*'], row['Quantity Maximum*'],
                 row['Facility Action'], row['Ministry Action'], row['Air Dispersion Modeling']
             ))
-            
+
+            site_id = site_id + 1;
+
 def insert_wastewater_data(data):
     query = """
-        INSERT INTO Industrial_Wastewater_By_Facility (
-            id, last_updated, sector, works_name, company_code, municipality, sample_date, control_point_name,
-            control_point_id, parameter_name, parameter_reported_as, frequency, result_structure,
-            component_type, value, unit_of_measure, regulation
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO industrial_wastewater (
+            id, last_updated, facility, company_code, municipality, sample_date, control_point, control_point_id,
+            parameter_name, parameter_reported_as, frequency, result_structure, component_type, value,
+            unit_of_measure, regulation
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """
-    
+
+    print("There are ", len(data), " row of the industrial wastewater data.")
+    print("Inserting 2500 of them.")
     with get_db() as cursor:
-        for row in data:
+        # for row in data:
+        for i in range (2500):
+            row = data[i];
             cursor.execute(query, (
-                row['id'], row['last_updated'], row['\ufeffSECTOR'], row['Works Name'], row['Company Code'],
-                row['Municipality'], row['SAMPLEDATE'], row['Control Point Name'], row['Control Point ID'],
-                row['Parameter Name'], row['Parameter Reported As'], row['Frequency'], row['Result Structure'],
-                row['Component Type'], row['Value'], row['Unit of Measure'], row['Regulation']
+                row['id'], row['last_updated'], row['Works Name'], row['Company Code'], row['Municipality'],
+                row['SAMPLEDATE'], row['Control Point Name'], row['Control Point ID'], row['Parameter Name'],
+                row['Parameter Reported As'], row['Frequency'], row['Result Structure'],
+                row['Component Type'], row['Value'], row['Unit of Measure'],
+                row['Regulation']
             ))
 
-def insert_water_quality_data(data):
+def insert_stream_monitoring_data(data):
     query = """
-        INSERT INTO Stream_Water_Quality (
-            id, last_updated, station, parm, parm_description, year, date_yyyymmdd, time_hh_mm,
-            field_no, remark_code, result, valuqualifi, units, analmethod
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO stream (
+            id, last_updated, station, name, latitude, longitude, location_description,
+            first_record, last_record
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     """
-    
+    print("Inserting ", len(data), " rows into the stream table.")
     with get_db() as cursor:
         for row in data:
             cursor.execute(query, (
+                    row['id'], row['last_updated'], row['STATION'], row['NAME'],
+                    row['LATITUDE'], row['LONGITUDE'], row['LOCATION'],
+                    row['FIRST_YR'], row['LAST_YR']
+                ))
+
+def insert_water_quality_samples(data):
+    query = """
+        INSERT INTO water_quality_sample (
+            id, last_updated, station, parameter, parameter_description, date, time,
+            field_number, remark_code, result, qualifier, unit, analytical_method
+        ) VALUES (?, ?, ?, ?, ?, DATE(?), TIME(?), ?, ?, ?, ?, ?, ?)
+    """
+    print("There are ", len(data), " row of the water quality sample data.")
+    print("Inserting 2500 of them.")
+    with get_db() as cursor:
+        # for row in data:
+        for i in range (2500):
+            row = data[i];
+            cursor.execute(query, (
                 row['id'], row['last_updated'], row['\ufeffSTATION'], row['PARM'], row['PARM_DESCRIPTION'],
-                row['YEAR'], row['DATE_YYYYMMDD'], row['TIME_HH:MM'], row['FIELD_NO'], row['REMARK_CODE'],
+                row['DATE_YYYYMMDD'], row['TIME_HH:MM'], row['FIELD_NO'], row['REMARK_CODE'],
                 row['RESULT'], row['VALUQUALIFI'], row['UNITS'], row['ANALMETHOD']
             ))
 
+def insert_data(data, endpoint):
+    if endpoint == endpoints[0]: # Air Emissions By Site
+        insert_air_emissions_data(data)
+    elif endpoint == endpoints[1]: # Stream Water Quality Monitoring
+        insert_stream_monitoring_data(data)
+    elif endpoint == endpoints[2]: # Stream Water Quality
+        insert_water_quality_samples(data)
+    elif endpoint == endpoints[3]: # Industrial Waterwater By Facility
+        insert_wastewater_data(data)
+    else:
+        print("ERROR!")
 
 def get_data(endpoint):
     try:
@@ -77,7 +127,7 @@ def get_data(endpoint):
         else:
             print(f"Error: HTTP {response.status} - {response.reason}")
             return []
-    
+
     except Exception as error:
         print(f"An error occurred: {error}")
         return []
@@ -85,24 +135,14 @@ def get_data(endpoint):
 if __name__ == "__main__":
     endpoints = [
     "/data/Air_Emissions_By_Site",
+    "/data/Stream_Water_Quality_Monitoring",
     "/data/Stream_Water_Quality",
-    "/data/Industrial_Wastewater_By_Facility"
+    "/data/Industrial_Wastewater_By_Facility",
     ]
-    air_data = get_data(endpoints[0])
-    if air_data:
-        insert_air_emissions_data(air_data)
-        print("air data added")
-    else:
-        print("No data could be fetched.")
-    water_data = get_data(endpoints[1])
-    if water_data:
-        insert_water_quality_data(water_data)
-        print("water data added")
-    else:
-        print("No data could be fetched.")
-    waste_data = get_data(endpoints[2])
-    if waste_data:
-        insert_wastewater_data(waste_data)
-        print("waste data added")
-    else:
-        print("No data could be fetched.")
+
+    for endpoint in endpoints:
+        data = get_data(endpoint)
+        if data:
+            insert_data(data, endpoint);
+        else:
+            print("Error fetching data from: ", endpoint)
