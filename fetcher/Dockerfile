@@ -12,4 +12,4 @@ RUN pip install -r requirements.txt
 EXPOSE 8000
 
 # Run the main script
-CMD ["python3","main.py"]
+CMD ["python3", "-u", "main.py"]
