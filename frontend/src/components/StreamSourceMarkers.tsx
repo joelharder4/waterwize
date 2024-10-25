@@ -3,9 +3,9 @@ import { Marker, Popup } from 'react-leaflet';
 import { Icon } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { getAllStreams } from '../services/StreamService.ts';
-import { getAllWaterQualitySamples } from '../services/WaterQualitySampleService.ts';
+// import { getAllWaterQualitySamples } from '../services/WaterQualitySampleService.ts';
 import { Stream } from '../types/Stream';
-import { WaterQualitySample } from '../types/WaterQualitySample.ts';
+// import { WaterQualitySample } from '../types/WaterQualitySample.ts';
 
 const StreamSourceMarkers: React.FC = () => {
     // const [qualityData, setQualityData] = useState<WaterQualitySample[]>([])
