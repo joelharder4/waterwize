@@ -8,35 +8,36 @@ import { Stream } from '../types/Stream';
 import { WaterQualitySample } from '../types/WaterQualitySample.ts';
 
 const StreamSourceMarkers: React.FC = () => {
-    const [qualityData, setQualityData] = useState<WaterQualitySample[]>([])
+    // const [qualityData, setQualityData] = useState<WaterQualitySample[]>([])
     const [streamData, setStreamData] = useState<Stream[]>([])
     const [iconLocations, setIconLocation] = useState<number[][]>([[0, 0]])
     const [loadingStream, setLoadingStream] = useState(true);
-    const [loadingQuality, setLoadingQuality] = useState(true);
+    // const [loadingQuality, setLoadingQuality] = useState(true);
     const [iconsAdded, setIconsAdded] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        const fetchQuality = async () => {
-            if (!loadingQuality) {
-                return;
-            }
-            try {
-                const data = await getAllWaterQualitySamples();
-                // console.log('Fetched qualityData:', qualityData); // Log the fetched qualityData
-                if (Array.isArray(data)) {
-                    setQualityData(data);
-                } else {
-                    setError('Failed to fetch qualityData');
-                }
-            } catch (err) {
-                console.error('Error fetching qualityData:', err);
-                setError('Failed to fetch qualityData');
-            } finally {
-                setLoadingQuality(false);
-            }
-        };
-        fetchQuality();
+        // const fetchQuality = async () => {
+        //     if (!loadingQuality) {
+        //         return;
+        //     }
+        //     try {
+        //         const data = await getAllWaterQualitySamples();
+        //         // console.log('Fetched qualityData:', qualityData); // Log the fetched qualityData
+        //         if (Array.isArray(data)) {
+        //             setQualityData(data);
+        //         } else {
+        //             setError('Failed to fetch qualityData');
+        //             console.log(error)
+        //         }
+        //     } catch (err) {
+        //         console.error('Error fetching qualityData:', err);
+        //         setError('Failed to fetch qualityData');
+        //     } finally {
+        //         setLoadingQuality(false);
+        //     }
+        // };
+        // fetchQuality();
 
         const fetchStream = async () => {
             if (!loadingStream) {
@@ -49,6 +50,7 @@ const StreamSourceMarkers: React.FC = () => {
                     setStreamData(streams);
                 } else {
                     setError('Failed to fetch streams');
+                    console.log(error)
                 }
             } catch (err) {
                 console.error('Error fetching streams:', err);
@@ -64,9 +66,9 @@ const StreamSourceMarkers: React.FC = () => {
             if (iconsAdded) {
                 return;
             }
-            if (!loadingStream && !loadingQuality) {
+            if (!loadingStream) {
                 if (streamData.length > 0) {
-                    console.log("StreamData", streamData)
+                    // console.log("StreamData", streamData)
                     const locations: number[][] = []
                     streamData.forEach(element => {
                         locations.push([element.latitude, element.longitude])

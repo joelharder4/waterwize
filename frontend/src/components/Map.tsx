@@ -4,8 +4,7 @@ import { Icon } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { GeoSearchControl, OpenStreetMapProvider } from 'leaflet-geosearch';
 import StreamSourceMarkers from './StreamSourceMarkers.tsx'
-import { getAllWaterQualitySamples } from '../services/WaterQualitySampleService.ts';
-import { getAllStreams } from '../services/StreamService.ts';
+
 
 
 //export default function Map({addresses}: MapProps) {
