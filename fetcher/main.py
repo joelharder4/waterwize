@@ -134,10 +134,10 @@ def get_data(endpoint):
 
 if __name__ == "__main__":
     endpoints = [
-    "/data/Air_Emissions_By_Site",
-    "/data/Stream_Water_Quality_Monitoring",
-    "/data/Stream_Water_Quality",
-    "/data/Industrial_Wastewater_By_Facility",
+        "/data/Air_Emissions_By_Site",
+        "/data/Stream_Water_Quality_Monitoring",
+        "/data/Stream_Water_Quality",
+        "/data/Industrial_Wastewater_By_Facility",
     ]
 
     for endpoint in endpoints:
