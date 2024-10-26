@@ -10,6 +10,14 @@ CREATE TABLE IF NOT EXISTS template_db.site (
     sector VARCHAR(255) NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS template_db.site_location (
+    id INT PRIMARY KEY NOT NULL,
+    site_id INT NOT NULL,
+    latitude DECIMAL(11, 8) NOT NULL,
+    longitude DECIMAL(11, 8) NOT NULL,
+    FOREIGN KEY (site_id) REFERENCES site(id)
+);
+
 CREATE TABLE IF NOT EXISTS template_db.exceedance (
     id INT PRIMARY KEY NOT NULL,
     site_id INT NOT NULL,
