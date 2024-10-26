@@ -1,5 +1,5 @@
 # Use an official Python runtime as a parent image
-FROM python:3.9-slim
+FROM python:3.10-slim
 
 # Set the working directory in the container
 WORKDIR /usr/app/
@@ -7,7 +7,10 @@ WORKDIR /usr/app/
 COPY . .
 
 # Install all python dependencies
-RUN pip install -r requirements.txt && apt-get update && apt-get -y install cron
+RUN pip install -r requirements.txt
+
+# install cron
+RUN apt-get update && apt-get -y install cron
 
 COPY waterwize-cron /etc/cron.d/waterwize-cron
 
