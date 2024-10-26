@@ -25,7 +25,6 @@ def geocode(address: str) -> Location | None:
     result = requests.get(API_URL, params={'q': address.lower(), 'format': 'jsonv2'}, headers=headers)
     
     if result is None or not result.ok:
-        print(f"Cannot geocode '{address}'")
         return None
     
     try:

@@ -1,45 +1,99 @@
 import http.client
 import json
 from database import get_db
+import geocoding as gcode
+from time import sleep
 
 host = "cis-data-service.socs.uoguelph.ca"
 api_key = "pnz6reppF5ZHxlPJbFUboYzc-wqqD8hiekv84tmM9NWgSZ_gl9uXag"
 
 def insert_air_emissions_data(data):
-    query_sites = """
+    insert_sites = """
         INSERT INTO site (
             id, last_updated, owner, address, municipality,
             district, sector
         ) VALUES (?, ?, ?, ?, ?, ?, ?)
+        ON DUPLICATE KEY UPDATE
+            owner =        IF(VALUES(last_updated) > last_updated, VALUES(owner), owner),
+            address =      IF(VALUES(last_updated) > last_updated, VALUES(address), address),
+            municipality = IF(VALUES(last_updated) > last_updated, VALUES(municipality), municipality),
+            district =     IF(VALUES(last_updated) > last_updated, VALUES(district), district),
+            sector =       IF(VALUES(last_updated) > last_updated, VALUES(sector), sector),
+            last_updated = IF(VALUES(last_updated) > last_updated, VALUES(last_updated), last_updated);
     """
 
-    query_exceedances = """
+    insert_exceedances = """
         INSERT INTO exceedance (
             id, site_id, exceedance_type, start_date, end_date, contaminant,
             contaminant_limit, contaminant_unit, limit_frequency, number_of_exceedances,
             quantity_minimum, quantity_maximum, internal_action, external_action,
-            air_dispersion_modeling
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            air_dispersion_modeling, last_updated
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON DUPLICATE KEY UPDATE
+            site_id = VALUES(site_id),
+            exceedance_type = VALUES(exceedance_type),
+            start_date = VALUES(start_date),
+            end_date = VALUES(end_date),
+            contaminant = VALUES(contaminant),
+            contaminant_limit = VALUES(contaminant_limit),
+            contaminant_unit = VALUES(contaminant_unit),
+            limit_frequency = VALUES(limit_frequency),
+            number_of_exceedances = VALUES(number_of_exceedances),
+            quantity_minimum = VALUES(quantity_minimum),
+            quantity_maximum = VALUES(quantity_maximum),
+            internal_action = VALUES(internal_action),
+            external_action = VALUES(external_action),
+            air_dispersion_modeling = VALUES(air_dispersion_modeling),
+            last_updated = VALUES(last_updated);
+    """
+    
+    insert_locations = """
+        INSERT INTO site_location 
+            (address, latitude, longitude)
+        VALUES (?, ?, ?)
+        ON DUPLICATE KEY UPDATE
+            latitude = VALUES(latitude),
+            longitude = VALUES(longitude);
+    """
+    
+    query_locations = """
+        SELECT 1
+        FROM site_location
+        WHERE address = ?;
     """
 
     print("There are ", len(data), " row of the air emissions data.")
     site_id = 1
     with get_db() as cursor:
         for row in data:
-            cursor.execute(query_sites, (
+            cursor.execute(query_locations, (row['Site Address'],))
+            location = cursor.fetchone()
+            if not location:
+                newLocation = gcode.geocode(f"{row['Site Address']}, {row['Site Municipality']}, Ontario, Canada")
+                
+                if newLocation:
+                    cursor.execute(insert_locations, (row['Site Address'], newLocation.lat, newLocation.lon))
+                    # print(f"is {row['Site Address']} == {newLocation.address}? {newLocation.address == row['Site Address']}")
+                    print(f"New location geocoded: {newLocation.address} -> ({newLocation.lat}, {newLocation.lon})")
+                else:
+                    print("Failed to geocode: ", row['Site Address'])
+                sleep(1)
+            
+            cursor.execute(insert_sites, (
                 site_id, row['last_updated'], row['\ufeffFacility Owner'], row['Site Address'],
                 row['Site Municipality'], row['District'], row['Sector']
             ))
 
-            cursor.execute(query_exceedances, (
+            cursor.execute(insert_exceedances, (
                 row['id'], site_id, row['Type of Exceedance'],
                 row['Exceedance Start Date'], row['Exceedance End Date'], row['Contaminant'],
                 row['Contaminant Limit'], row['Contaminant Unit'], row['Limit Frequency'],
                 row['No of Exceedances'], row['Quantity Minimum*'], row['Quantity Maximum*'],
-                row['Facility Action'], row['Ministry Action'], row['Air Dispersion Modeling']
+                row['Facility Action'], row['Ministry Action'], row['Air Dispersion Modeling'],
+                row['last_updated']
             ))
 
-            site_id = site_id + 1;
+            site_id = site_id + 1
 
 def insert_wastewater_data(data):
     query = """
@@ -140,6 +194,7 @@ if __name__ == "__main__":
         "/data/Industrial_Wastewater_By_Facility",
     ]
 
+    print("Running fetcher cron job...")
     for endpoint in endpoints:
         data = get_data(endpoint)
         if data:
