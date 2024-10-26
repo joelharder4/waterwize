@@ -1,17 +1,17 @@
 import mysql.connector
 from contextlib import contextmanager
-import os
+from os import getenv
 from time import sleep
 
 # Extract connection parameters from environment variables
-db_url = os.getenv('DB_ADDRESS')
+db_url = getenv('DB_ADDRESS')
 
 # Parse the URL (or use os.environ if set as env variables)
 config = {
-    'user': os.getenv('DB_USER'),
-    'password': os.getenv('DB_PASSWORD'),
-    'host': os.getenv('DB_HOST'),  # matches the service name in docker-compose.yml
-    'database': os.getenv('DB_DATABASE'),
+    'user': getenv('DB_USER'),
+    'password': getenv('DB_PASSWORD'),
+    'host': getenv('DB_HOST'),  # matches the service name in docker-compose.yml
+    'database': getenv('DB_DATABASE'),
     'port': 3306,
     'charset': 'utf8mb4',
     'collation': 'utf8mb4_unicode_ci', # the default collation, utf8mb4_0900_ai_ci is not supported by the db
