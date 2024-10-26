@@ -23,7 +23,7 @@ def insert_air_emissions_data(data):
     """
 
     print("There are ", len(data), " row of the air emissions data.")
-    site_id = 1;
+    site_id = 1
     with get_db() as cursor:
         for row in data:
             cursor.execute(query_sites, (
@@ -55,7 +55,7 @@ def insert_wastewater_data(data):
     with get_db() as cursor:
         # for row in data:
         for i in range (2500):
-            row = data[i];
+            row = data[i]
             cursor.execute(query, (
                 row['id'], row['last_updated'], row['Works Name'], row['Company Code'], row['Municipality'],
                 row['SAMPLEDATE'], row['Control Point Name'], row['Control Point ID'], row['Parameter Name'],
@@ -92,7 +92,7 @@ def insert_water_quality_samples(data):
     with get_db() as cursor:
         # for row in data:
         for i in range (2500):
-            row = data[i];
+            row = data[i]
             cursor.execute(query, (
                 row['id'], row['last_updated'], row['\ufeffSTATION'], row['PARM'], row['PARM_DESCRIPTION'],
                 row['DATE_YYYYMMDD'], row['TIME_HH:MM'], row['FIELD_NO'], row['REMARK_CODE'],
@@ -143,6 +143,6 @@ if __name__ == "__main__":
     for endpoint in endpoints:
         data = get_data(endpoint)
         if data:
-            insert_data(data, endpoint);
+            insert_data(data, endpoint)
         else:
             print("Error fetching data from: ", endpoint)
