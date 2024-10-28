@@ -66,21 +66,24 @@ def insert_air_emissions_data(data):
     site_id = 1
     with get_db() as cursor:
         for row in data:
-            cursor.execute(query_locations, (row['Site Address'],))
+            address = row['Site Address']
+            cursor.execute(query_locations, (address,))
             location = cursor.fetchone()
             if not location:
-                newLocation = gcode.geocode(f"{row['Site Address']}, {row['Site Municipality']}, Ontario, Canada")
+                # newLocation = gcode.geocode(f"{address}, {row['Site Municipality']}, Ontario, Canada")
+                formattedAddress = gcode.format_address(address)
+                newLocation = gcode.geocode(formattedAddress)
                 
                 if newLocation:
-                    cursor.execute(insert_locations, (row['Site Address'], newLocation.lat, newLocation.lon))
-                    # print(f"is {row['Site Address']} == {newLocation.address}? {newLocation.address == row['Site Address']}")
-                    print(f"New location geocoded: {newLocation.address} -> ({newLocation.lat}, {newLocation.lon})")
+                    cursor.execute(insert_locations, (address, newLocation.lat, newLocation.lon))
+                    # print(f"is {address} == {newLocation.address}? {newLocation.address == address}")
+                    print(f"New location geocoded: {newLocation}")
                 else:
-                    print("Failed to geocode: ", row['Site Address'])
-                sleep(1)
+                    print(f"Failed to geocode '{address}'")
+                sleep(0.3)
             
             cursor.execute(insert_sites, (
-                site_id, row['last_updated'], row['\ufeffFacility Owner'], row['Site Address'],
+                site_id, row['last_updated'], row['\ufeffFacility Owner'], address,
                 row['Site Municipality'], row['District'], row['Sector']
             ))
 
