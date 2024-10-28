@@ -1,11 +1,15 @@
 import requests
 import re # regex
+from dotenv import load_dotenv
+import os
 from time import sleep
+
+load_dotenv()
 
 url = "https://forward-reverse-geocoding.p.rapidapi.com/v1/search"
 
 headers = {
-	"x-rapidapi-key": "9853679d98msh32fd8e2874454e8p1de34fjsna011a589f483",
+	"x-rapidapi-key": os.getenv('GEOCODING_API_KEY'),
 	"x-rapidapi-host": "forward-reverse-geocoding.p.rapidapi.com"
 }
 
