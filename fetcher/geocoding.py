@@ -27,7 +27,7 @@ class Location:
         self.lon = lon
     
     def __repr__(self):
-        return f"Location({self.address}, {self.lat}, {self.lon})"
+        return f"Location({self.address} -> {self.lat}, {self.lon})"
 
 
 
@@ -42,7 +42,6 @@ def geocode(address: str) -> Location | None:
         data = result.json()[0]
     except (IndexError, KeyError):
         # if an IndexError is raised, it means the response json is empty
-        # print(f"Could not geocode '{address}' or being rate limited")
         return None
     
     return Location(address, data['lat'], data['lon'])
@@ -88,7 +87,7 @@ if __name__ == "__main__":
         formatted = format_address(address)
         location = geocode(formatted)
         if location:
-            print(f"{location.address} -> ({location.lat}, {location.lon})")
+            print(location)
         else:
             print(f"Failed to geocode '{address}'")
         sleep(0.3) # We can only make 3 requests per second to the API

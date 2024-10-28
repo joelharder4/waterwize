@@ -70,13 +70,11 @@ def insert_air_emissions_data(data):
             cursor.execute(query_locations, (address,))
             location = cursor.fetchone()
             if not location:
-                # newLocation = gcode.geocode(f"{address}, {row['Site Municipality']}, Ontario, Canada")
                 formattedAddress = gcode.format_address(address)
                 newLocation = gcode.geocode(formattedAddress)
                 
                 if newLocation:
                     cursor.execute(insert_locations, (address, newLocation.lat, newLocation.lon))
-                    # print(f"is {address} == {newLocation.address}? {newLocation.address == address}")
                     print(f"New location geocoded: {newLocation}")
                 else:
                     print(f"Failed to geocode '{address}'")
