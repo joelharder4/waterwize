@@ -30,23 +30,23 @@ def insert_air_emissions_data(data):
             air_dispersion_modeling, last_updated
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
-            site_id = VALUES(site_id),
-            exceedance_type = VALUES(exceedance_type),
-            start_date = VALUES(start_date),
-            end_date = VALUES(end_date),
-            contaminant = VALUES(contaminant),
-            contaminant_limit = VALUES(contaminant_limit),
-            contaminant_unit = VALUES(contaminant_unit),
-            limit_frequency = VALUES(limit_frequency),
-            number_of_exceedances = VALUES(number_of_exceedances),
-            quantity_minimum = VALUES(quantity_minimum),
-            quantity_maximum = VALUES(quantity_maximum),
-            internal_action = VALUES(internal_action),
-            external_action = VALUES(external_action),
-            air_dispersion_modeling = VALUES(air_dispersion_modeling),
-            last_updated = VALUES(last_updated);
+            site_id =                 IF(VALUES(last_updated) > last_updated, VALUES(site_id), site_id),
+            exceedance_type =         IF(VALUES(last_updated) > last_updated, VALUES(exceedance_type), exceedance_type),
+            start_date =              IF(VALUES(last_updated) > last_updated, VALUES(start_date), start_date),
+            end_date =                IF(VALUES(last_updated) > last_updated, VALUES(end_date), end_date),
+            contaminant =             IF(VALUES(last_updated) > last_updated, VALUES(contaminant), contaminant),
+            contaminant_limit =       IF(VALUES(last_updated) > last_updated, VALUES(contaminant_limit), contaminant_limit),
+            contaminant_unit =        IF(VALUES(last_updated) > last_updated, VALUES(contaminant_unit), contaminant_unit),
+            limit_frequency =         IF(VALUES(last_updated) > last_updated, VALUES(limit_frequency), limit_frequency),
+            number_of_exceedances =   IF(VALUES(last_updated) > last_updated, VALUES(number_of_exceedances), number_of_exceedances),
+            quantity_minimum =        IF(VALUES(last_updated) > last_updated, VALUES(quantity_minimum), quantity_minimum),
+            quantity_maximum =        IF(VALUES(last_updated) > last_updated, VALUES(quantity_maximum), quantity_maximum),
+            internal_action =         IF(VALUES(last_updated) > last_updated, VALUES(internal_action), internal_action),
+            external_action =         IF(VALUES(last_updated) > last_updated, VALUES(external_action), external_action),
+            air_dispersion_modeling = IF(VALUES(last_updated) > last_updated, VALUES(air_dispersion_modeling), air_dispersion_modeling),
+            last_updated =            IF(VALUES(last_updated) > last_updated, VALUES(last_updated), last_updated);
     """
-    
+
     insert_locations = """
         INSERT INTO site_location 
             (address, latitude, longitude)
@@ -64,12 +64,14 @@ def insert_air_emissions_data(data):
 
     print("There are ", len(data), " row of the air emissions data.")
     site_id = 1
+    failed_geocodes = set()
+    
     with get_db() as cursor:
         for row in data:
             address = row['Site Address']
             cursor.execute(query_locations, (address,))
             location = cursor.fetchone()
-            if not location:
+            if not location and address not in failed_geocodes:
                 formattedAddress = gcode.format_address(address)
                 newLocation = gcode.geocode(formattedAddress)
                 
@@ -78,7 +80,8 @@ def insert_air_emissions_data(data):
                     print(f"New location geocoded: {newLocation}")
                 else:
                     print(f"Failed to geocode '{address}'")
-                sleep(0.3)
+                    failed_geocodes.add(address)
+                sleep(0.3) # We are limited to 3 requests per second
             
             cursor.execute(insert_sites, (
                 site_id, row['last_updated'], row['\ufeffFacility Owner'], address,
