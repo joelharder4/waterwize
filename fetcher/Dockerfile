@@ -26,4 +26,4 @@ RUN touch /var/log/cron.log
 EXPOSE 8000
 
 # Run the main script
-CMD python3 main.py && cron && tail -f /var/log/cron.log
+CMD python3 -u main.py && cron && tail -f /var/log/cron.log
