@@ -2,17 +2,7 @@ import requests
 import re # regex
 from time import sleep
 
-# API_URL = "https://nominatim.openstreetmap.org/search"
-
-# headers = {
-#     # Used to identify the application and a contact email
-#     # This is required by the Nominatim API
-#     "User-Agent": "waterwize/1.0 (jharde03@uoguelph.ca)"
-# }
-
 url = "https://forward-reverse-geocoding.p.rapidapi.com/v1/search"
-
-# querystring = {"q":"New York City NY USA","format":"json","addressdetails":"1","namedetails":"0","accept-language":"en","limit":"5","bounded":"0","polygon_text":"0","polygon_svg":"0","polygon_kml":"0","polygon_geojson":"0","polygon_threshold":"0.0"}
 
 headers = {
 	"x-rapidapi-key": "9853679d98msh32fd8e2874454e8p1de34fjsna011a589f483",
