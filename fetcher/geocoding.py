@@ -25,7 +25,35 @@ class Location:
 
 
 
+def format_address(address: str) -> str:
+    if not address:
+        return ""
+    
+    # Add ", ON" to the end
+    if not address.endswith(", ON"):
+        address += ", ON"
+
+    # Remove "Unit #"
+    address = re.sub(r"Unit \d+", "", address)
+
+    # Remove "# and # - " from the address
+    address = re.sub(r"\d+ and \d+ - ", "", address)
+
+    # Remove community names (hardcoded)
+    community_names = [
+        'Nanticoke',
+        'Tiverton',
+    ]
+    for name in community_names:
+        if name in address:
+            address = address.replace(name, "")
+    
+    return address
+
+
+
 def geocode(address: str) -> Location | None:
+    address = format_address(address)
     result = requests.get(url, params={'q': address.lower(), 'format': 'json', 'accept-language': 'en', 'limit': '1'}, headers=headers)
     
     if result is None or not result.ok:
@@ -41,33 +69,6 @@ def geocode(address: str) -> Location | None:
     return Location(address, data['lat'], data['lon'])
 
 
-
-def format_address(address: str) -> str:
-    if not address:
-        return ""
-    
-    # Add ", ON" to the end
-    if not address.endswith(", ON"):
-        address += ", ON"
-
-    # Remove "Unit #"
-    address = re.sub(r"Unit \d+", "", address)
-
-    # Remove "# and # - " from the address
-    address = re.sub(r"\d+ and \d+ - ", "", address)
-
-    # Remove community names like 'Nanticoke' (hardcoded)
-    community_names = [
-        'Nanticoke',
-        'Tiverton',
-    ]
-    for name in community_names:
-        if name in address:
-            address = address.replace(name, "")
-    
-    return address
-
-
 if __name__ == "__main__":
     test_addresses = [
         '177 Tie Rd Tiverton', # 177 Tie Rd, ON
@@ -78,8 +79,7 @@ if __name__ == "__main__":
     ]
     
     for address in test_addresses:
-        formatted = format_address(address)
-        location = geocode(formatted)
+        location = geocode(address)
         if location:
             print(location)
         else:

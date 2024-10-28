@@ -72,8 +72,7 @@ def insert_air_emissions_data(data):
             cursor.execute(query_locations, (address,))
             location = cursor.fetchone()
             if not location and address not in failed_geocodes:
-                formattedAddress = gcode.format_address(address)
-                newLocation = gcode.geocode(formattedAddress)
+                newLocation = gcode.geocode(address)
                 
                 if newLocation:
                     cursor.execute(insert_locations, (address, newLocation.lat, newLocation.lon))
