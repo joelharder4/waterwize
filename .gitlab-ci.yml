@@ -106,8 +106,8 @@ sonar_analysis_backend:
     - cd backend
     - gradle build -x checkstyleMain -x checkstyleTest sonar -Dsonar.login=$SONAR_BACKEND_TOKEN  #must build because sonar needs  binaries for parts of the analysis
   allow_failure: true
-  #only:
-  #  - main 
+  only:
+    - main 
 
 sonar_analysis_frontend:
   image: sonarsource/sonar-scanner-cli:latest
@@ -123,8 +123,8 @@ sonar_analysis_frontend:
         -Dsonar.login=$SONAR_FRONTEND_TOKEN
         -Dsonar.qualitygate.wait=true
   allow_failure: true
-  #only:
-  #  - main
+  only:
+    - main
 
 sonar_analysis_fetcher:
   image: sonarsource/sonar-scanner-cli:latest
@@ -138,5 +138,5 @@ sonar_analysis_fetcher:
         -Dsonar.login=$SONAR_FETCHER_TOKEN
         -Dsonar.qualitygate.wait=true
   allow_failure: true
-  #only:
-  #  - main 
+  only:
+    - main 
