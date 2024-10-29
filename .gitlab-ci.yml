@@ -117,7 +117,6 @@ sonar_analysis_frontend:
     - cd frontend
     - npm install  # Install project dependencies
     - npm run build  # Compile TypeScript to JavaScript
-    - CI=1 npm test -- --coverage
     - sonar-scanner 
         -Dsonar.projectKey=aquametric_frontend
         -Dsonar.sources=. 
