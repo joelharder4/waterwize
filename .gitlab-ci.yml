@@ -1,7 +1,7 @@
 # This file defines the pipelines for the project
 
 # Define variables for the pipeline
-variable:
+variables:
   SONAR_HOST_URL: "https://sonarqube.socs.uoguelph.ca"
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
   GIT_DEPTH: "0" #Tells Git to fetch all branches of the project
