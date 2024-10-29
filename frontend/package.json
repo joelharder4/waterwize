@@ -41,7 +41,7 @@
   },
   "jest": {
     "collectCoverageFrom": [
-      "src/**/*.{tsx, ts}"
+      "src/**/*.{tsx, ts, js, jsx}"
     ],
     "coverageReporters": [
       [
@@ -54,6 +54,12 @@
         "text-summary",
         {
           "file": "coverage-summary.txt"
+        }
+      ],
+      [
+        "lcov",
+        {
+          "file": "lcov.info"
         }
       ]
     ],
