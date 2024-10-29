@@ -123,7 +123,7 @@ sonar_analysis_frontend:
         -Dsonar.host.url=$SONAR_HOST_URL 
         -Dsonar.login=$SONAR_FRONTEND_TOKEN
         -Dsonar.qualitygate.wait=true
-        -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+        -Dsonar.javascript.lcov.reportPaths=./coverage/lcov.info
   allow_failure: true
   #only:
   #  - main
