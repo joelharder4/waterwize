@@ -41,7 +41,7 @@
   },
   "jest": {
     "collectCoverageFrom": [
-      "src/**/*.{tsx, ts, js, jsx}"
+      "src/**/*.{tsx, ts}"
     ],
     "coverageReporters": [
       [

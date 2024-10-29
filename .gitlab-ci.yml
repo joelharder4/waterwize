@@ -91,6 +91,7 @@ test-frontend:
     paths:
       - frontend/coverage/coverage.txt
       - frontend/coverage/coverage-summary.txt
+      - frontend/coverage/lcov.info
   rules:
     - when: always
   allow_failure: false
@@ -123,7 +124,7 @@ sonar_analysis_frontend:
         -Dsonar.host.url=$SONAR_HOST_URL 
         -Dsonar.login=$SONAR_FRONTEND_TOKEN
         -Dsonar.qualitygate.wait=true
-        -Dsonar.javascript.lcov.reportPaths=./coverage/lcov.info
+        -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
   allow_failure: true
   #only:
   #  - main
