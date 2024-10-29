@@ -131,14 +131,12 @@ sonar_analysis_fetcher:
   stage: sonar_analysis
   script:
     - cd fetcher
-    - pip install -r requirements.txt
     - sonar-scanner
         -Dsonar.projectKey=aquametric_fetcher
         -Dsonar.sources=.
         -Dsonar.host.url=$SONAR_HOST_URL
         -Dsonar.login=$SONAR_FETCHER_TOKEN
         -Dsonar.qualitygate.wait=true
-        -Dsonar.python.version=3.9
   allow_failure: true
   #only:
   #  - main 
