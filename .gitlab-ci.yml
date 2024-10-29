@@ -1,10 +1,20 @@
 # This file defines the pipelines for the project
 
+# Define variables for the pipeline
+variable:
+  SONAR_HOST_URL: "https://sonarqube.socs.uoguelph.ca"
+  SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+  GIT_DEPTH: "0" #Tells Git to fetch all branches of the project
+  SONAR_BACKEND_TOKEN: "sqp_73cb88ad88e93def9f0b36aed6029c5130a604a0"
+  SONAR_FRONTEND_TOKEN: "sqp_230ae005a11a52788122d5be3eacf7b3ecf604c2"
+  SONAR_FETCHER_TOKEN: "sqp_0e0d11387b3dfad270913dbabbae7e74c9f3c7db"
+
 # Define the stages of the pipeline
 stages:
   - build
   - lint
   - test
+  - sonar_analysis
 
 ###############
 # BUILD STAGE #
@@ -84,3 +94,51 @@ test-frontend:
   rules:
     - when: always
   allow_failure: false
+
+##############
+# SONAR STAGE #
+##############
+
+sonar_analysis_backend:
+  image: gradle:8.2.0-jdk17-jammy
+  stage: sonar_analysis
+  script:
+    - cd backend
+    - gradle build -x checkstyleMain -x checkstyleTest sonar -Dsonar.login=$SONAR_BACKEND_TOKEN  #must build because sonar needs  binaries for parts of the analysis
+  allow_failure: true
+  #only:
+  #  - main 
+
+sonar_analysis_frontend:
+  image: sonarsource/sonar-scanner-cli:latest
+  stage: sonar_analysis
+  script:
+    - cd frontend
+    - npm install  # Install project dependencies
+    - npm run build  # Compile TypeScript to JavaScript
+    - sonar-scanner 
+        -Dsonar.projectKey=aquametric_frontend
+        -Dsonar.sources=. 
+        -Dsonar.host.url=$SONAR_HOST_URL 
+        -Dsonar.login=$SONAR_FRONTEND_TOKEN
+        -Dsonar.qualitygate.wait=true
+  allow_failure: true
+  #only:
+  #  - main
+
+sonar_analysis_fetcher:
+  image: sonarsource/sonar-scanner-cli:latest
+  stage: sonar_analysis
+  script:
+    - cd fetcher
+    - pip install -r requirements.txt
+    - sonar-scanner
+        -Dsonar.projectKey=aquametric_fetcher
+        -Dsonar.sources=.
+        -Dsonar.host.url=$SONAR_HOST_URL
+        -Dsonar.login=$SONAR_FETCHER_TOKEN
+        -Dsonar.qualitygate.wait=true
+        -Dsonar.python.version=3.9
+  allow_failure: true
+  #only:
+  #  - main 
