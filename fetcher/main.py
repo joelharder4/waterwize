@@ -34,7 +34,7 @@ def insert_air_emissions_data(data):
             cursor.execute(query_exceedances, (
                 row['id'], site_id, row['Type of Exceedance'],
                 row['Exceedance Start Date'], row['Exceedance End Date'], row['Contaminant'],
-                row['Contaminant Limit'], row['Contaminant Unit'], row['Limit Frequency'],
+                row['Contaminant Limit'], row['Contaminant Unit'].strip(), row['Limit Frequency'],
                 row['No of Exceedances'], row['Quantity Minimum*'], row['Quantity Maximum*'],
                 row['Facility Action'], row['Ministry Action'], row['Air Dispersion Modeling']
             ))
@@ -99,6 +99,11 @@ def insert_water_quality_samples(data):
                 row['RESULT'], row['VALUQUALIFI'], row['UNITS'], row['ANALMETHOD']
             ))
 
+def calculate_contaminant_averages():
+    with get_db() as cursor:
+        # cursor.callproc('calculate_contaminant_averages')
+        cursor.execute("CALL calculate_contaminant_averages();");
+
 def insert_data(data, endpoint):
     if endpoint == endpoints[0]: # Air Emissions By Site
         insert_air_emissions_data(data)
@@ -143,6 +148,8 @@ if __name__ == "__main__":
     for endpoint in endpoints:
         data = get_data(endpoint)
         if data:
-            insert_data(data, endpoint);
+            insert_data(data, endpoint)
         else:
             print("Error fetching data from: ", endpoint)
+
+    calculate_contaminant_averages()
