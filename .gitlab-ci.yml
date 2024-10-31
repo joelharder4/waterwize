@@ -109,8 +109,8 @@ sonar_analysis_backend:
   allow_failure: false
   rules:
     - when: always
-  #only:
-  #  - main 
+  only:
+    - main 
 
 sonar_analysis_frontend:
   image: sonarsource/sonar-scanner-cli:latest
@@ -129,8 +129,8 @@ sonar_analysis_frontend:
   allow_failure: false
   rules:
     - when: always
-  #only:
-  #  - main
+  only:
+    - main
 
 sonar_analysis_fetcher:
   image: sonarsource/sonar-scanner-cli:latest
@@ -146,5 +146,5 @@ sonar_analysis_fetcher:
   allow_failure: false
   rules:
     - when: always
-  #only:
-  #  - main 
+  only:
+    - main 
