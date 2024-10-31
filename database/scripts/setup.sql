@@ -11,6 +11,12 @@ CREATE TABLE IF NOT EXISTS template_db.site
     sector       VARCHAR(255)    NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS template_db.site_location (
+    address   VARCHAR(255) PRIMARY KEY NOT NULL,
+    latitude  DECIMAL(11, 8)           NOT NULL,
+    longitude DECIMAL(11, 8)           NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS template_db.exceedance
 (
     id                      INT PRIMARY KEY NOT NULL,
@@ -28,6 +34,7 @@ CREATE TABLE IF NOT EXISTS template_db.exceedance
     internal_action         VARCHAR(500)    NOT NULL, -- Facility action
     external_action         VARCHAR(500)    NOT NULL, -- ministry action
     air_dispersion_modeling TEXT,
+    last_updated            DATETIME        NOT NULL,
     FOREIGN KEY (site_id) REFERENCES site (id)
 );
 
