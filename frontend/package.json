@@ -55,6 +55,12 @@
         {
           "file": "coverage-summary.txt"
         }
+      ],
+      [
+        "lcov",
+        {
+          "file": "lcov.info"
+        }
       ]
     ],
     "transformIgnorePatterns": [
