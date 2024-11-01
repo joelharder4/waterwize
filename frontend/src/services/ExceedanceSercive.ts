@@ -1,4 +1,4 @@
-import { Exceedance } from "../types/exceedance";
+import { Exceedance } from "../types/Exceedance";
 
 const API_URL = "/api/air-emissions/exceedances";
 console.log("API_URL", API_URL);
