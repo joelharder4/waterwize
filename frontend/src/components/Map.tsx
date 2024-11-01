@@ -1,14 +1,15 @@
 import React, { useEffect, memo } from 'react';
-import { MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet';
-import { Icon } from 'leaflet';
+import { MapContainer, TileLayer, useMap } from 'react-leaflet';
+// import { Icon } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { GeoSearchControl, OpenStreetMapProvider } from 'leaflet-geosearch';
 import StreamSourceMarkers from './StreamSourceMarkers.tsx'
+import AirQualitySourceMarkers from './AirQualitySourceMarkers.tsx';
 
 
 
 //export default function Map({addresses}: MapProps) {
-export default memo( function Map() {
+export default memo(function Map() {
 
     // const addresses = ["Reynolds Walk, Guelph, ON", "290 Bremner Blvd, Toronto, ON"]
     const popups = [
@@ -53,16 +54,17 @@ export default memo( function Map() {
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
 
-                {
+                {/* {
                     popups.map((popup, i) =>
                         <Marker icon={new Icon({ iconUrl: "/images/pin.png", iconSize: [32, 32], iconAnchor: [16, 32] })} position={popup} key={i}>
                             <Popup>
                                 Customizable.
                             </Popup>
                         </Marker>
-                    )}
-                <StreamSourceMarkers/>
-            </MapContainer> 
+                    )} */}
+                <StreamSourceMarkers />
+                <AirQualitySourceMarkers />
+            </MapContainer>
         </section>
     );
 });
