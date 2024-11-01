@@ -4,6 +4,7 @@ plugins {
     id 'io.spring.dependency-management' version '1.0.11.RELEASE'
     id 'jacoco'
     id 'checkstyle'
+    id "org.sonarqube" version "5.1.0.4882"
 }
 
 group = 'com.waterwize'
@@ -49,4 +50,14 @@ checkstyle {
     toolVersion = "10.18.1"
     maxErrors = 0
     maxWarnings = 0
+}
+
+sonar {
+ properties {
+   property "sonar.projectName","aquametric_backend"
+   property "sonar.projectKey","aquametric_backend"
+   property "sonar.qualitygate.wait", true 
+   property "sonar.sources", "src/main/java"
+   property "sonar.java.binaries", "build/classes/java/main"
+ }
 }
