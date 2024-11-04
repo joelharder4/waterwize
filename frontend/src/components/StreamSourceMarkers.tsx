@@ -102,7 +102,7 @@ const StreamSourceMarkers: React.FC = () => {
     // });
 
     // create a marker for each stream
-    const markers = qualityData.map((qual, i) => {
+    const markers = qualityData.map((qual) => {
         const station = streamData.filter((stream) => stream.station === qual.station)[0];
         if (station !== undefined) {
             // console.log(station);

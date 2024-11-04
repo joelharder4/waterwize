@@ -74,7 +74,7 @@ const AirQualitySourceMarkers: React.FC = () => {
                 return;
             }
             if (!loadingExceedances && !loadingContaminants) {
-                const marks = await Promise.all(exceedanceData.map(async (ex, i) => {
+                const marks = await Promise.all(exceedanceData.map(async (ex) => {
                     try {
                         const site = await getSite(ex.siteId);
                         const coords = await getSiteLocationByAddress(site.address);
