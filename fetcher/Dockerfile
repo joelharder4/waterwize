@@ -4,7 +4,7 @@ FROM python:3.10-slim
 # Set the working directory in the container
 WORKDIR /usr/app/
 
-RUN apt-get update && apt-get -y install dos2unix cron
+RUN apt-get update && apt-get -y install dos2unix cron && apt-get clean
 
 COPY . .
 
