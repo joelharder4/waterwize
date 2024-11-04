@@ -14,13 +14,11 @@ RUN pip install -r requirements.txt
 COPY waterwize-cron /etc/cron.d/waterwize-cron
 
 # Give execution rights on the cron job
-RUN chmod 0644 /etc/cron.d/waterwize-cron
-
-# Apply cron job
-RUN dos2unix /etc/cron.d/waterwize-cron && crontab /etc/cron.d/waterwize-cron
-
-# Create a log file to store the output from the cron job
-RUN touch /var/log/cron.log
+RUN chmod 0644 /etc/cron.d/waterwize-cron \
+    # Apply cron job
+    && dos2unix /etc/cron.d/waterwize-cron && crontab /etc/cron.d/waterwize-cron \
+    # Create a log file to store the output from the cron job
+    && touch /var/log/cron.log
 
 EXPOSE 8000
 
