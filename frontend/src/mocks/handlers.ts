@@ -7,9 +7,11 @@ export const handlers = [
       lastName: 'Maverick',
     })
   }),
-  http.get('/api/air-emissions/contaminants', () => {
-    return HttpResponse.json({
-      
-    })
-  })
 ]
+
+/* 
+/api/air-emissions/contaminants
+/api/air-emissions/exceedances
+/api/stream-quality-monitoring/streams
+/api/stream-quality/samples
+*/

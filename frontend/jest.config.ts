@@ -1,11 +1,11 @@
 import type { Config } from 'jest'
 
 const config: Config = {
+  testEnvironment: 'jest-fixed-jsdom',
   testEnvironmentOptions: {
     customExportConditions: [''],
   },
-  testEnvironment: 'jest-fixed-jsdom',
-  setupFilesAfterEnv: ['./jest.setup.ts'],
+  setupFilesAfterEnv: process.env.JEST_DISABLE_INTEGRATION_SETUP ? [] : ['./jest.setup.ts'],
   transform: {
     '^.+\\.tsx?$': 'ts-jest',
     '^.+\\.jsx?$': '@swc/jest',
