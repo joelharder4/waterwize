@@ -58,6 +58,7 @@ const Home: React.FC = () => {
                 <div style={{ bottom: "15px", position: "absolute", width: "100%"}}>
                     <div 
                         onClick={scrollToMap}
+                        role="button"
                         style={{
                             flexDirection: "column",
                             display: "flex",
