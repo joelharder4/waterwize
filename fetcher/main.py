@@ -55,7 +55,7 @@ def insert_air_emissions_data(data):
             latitude = VALUES(latitude),
             longitude = VALUES(longitude);
     """
-    
+
     query_locations = """
         SELECT 1
         FROM site_location
@@ -65,7 +65,7 @@ def insert_air_emissions_data(data):
     print("There are ", len(data), " row of the air emissions data.")
     site_id = 1
     failed_geocodes = set()
-    
+
     with get_db() as cursor:
         for row in data:
             address = row['Site Address']
@@ -73,7 +73,7 @@ def insert_air_emissions_data(data):
             location = cursor.fetchone()
             if not location and address not in failed_geocodes:
                 newLocation = gcode.geocode(address)
-                
+
                 if newLocation:
                     cursor.execute(insert_locations, (address, newLocation.lat, newLocation.lon))
                     print(f"New location geocoded: {newLocation}")
@@ -81,7 +81,7 @@ def insert_air_emissions_data(data):
                     print(f"Failed to geocode '{address}'")
                     failed_geocodes.add(address)
                 sleep(0.3) # We are limited to 3 requests per second
-            
+
             cursor.execute(insert_sites, (
                 site_id, row['last_updated'], row['\ufeffFacility Owner'], address,
                 row['Site Municipality'], row['District'], row['Sector']
@@ -99,6 +99,7 @@ def insert_air_emissions_data(data):
             site_id = site_id + 1
 
 def insert_wastewater_data(data):
+
     query = """
         INSERT INTO industrial_wastewater (
             id, last_updated, facility, company_code, municipality, sample_date, control_point, control_point_id,
@@ -107,19 +108,28 @@ def insert_wastewater_data(data):
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """
 
-    print("There are ", len(data), " row of the industrial wastewater data.")
-    print("Inserting 2500 of them.")
+    list_data = [(
+        row["id"],
+        row["last_updated"],
+        # row["SECTOR"], # this field isn't used.
+        row["Works Name"],
+        row["Company Code"],
+        row["Municipality"],
+        row["SAMPLEDATE"],
+        row["Control Point Name"],
+        row["Control Point ID"],
+        row["Parameter Name"],
+        row["Parameter Reported As"],
+        row["Frequency"],
+        row["Result Structure"],
+        row["Component Type"],
+        row["Value"],
+        row["Unit of Measure"],
+        row["Regulation"],
+    ) for row in data]
+
     with get_db() as cursor:
-        # for row in data:
-        for i in range (2500):
-            row = data[i]
-            cursor.execute(query, (
-                row['id'], row['last_updated'], row['Works Name'], row['Company Code'], row['Municipality'],
-                row['SAMPLEDATE'], row['Control Point Name'], row['Control Point ID'], row['Parameter Name'],
-                row['Parameter Reported As'], row['Frequency'], row['Result Structure'],
-                row['Component Type'], row['Value'], row['Unit of Measure'],
-                row['Regulation']
-            ))
+        cursor.executemany(query, list_data)
 
 def insert_stream_monitoring_data(data):
     query = """
@@ -128,14 +138,22 @@ def insert_stream_monitoring_data(data):
             first_record, last_record
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     """
-    print("Inserting ", len(data), " rows into the stream table.")
+
+    list_data = [(
+        row["id"],
+        row["last_updated"],
+        row["STATION"],
+        row["NAME"],
+        row["LATITUDE"],
+        row["LONGITUDE"],
+        row["LOCATION"],
+        row["FIRST_YR"],
+        row["LAST_YR"]
+    ) for row in data]
+
     with get_db() as cursor:
-        for row in data:
-            cursor.execute(query, (
-                    row['id'], row['last_updated'], row['STATION'], row['NAME'],
-                    row['LATITUDE'], row['LONGITUDE'], row['LOCATION'],
-                    row['FIRST_YR'], row['LAST_YR']
-                ))
+        cursor.executemany(query, list_data)
+
 
 def insert_water_quality_samples(data):
     query = """
@@ -203,6 +221,7 @@ if __name__ == "__main__":
     ]
 
     print("Running fetcher cron job...")
+
     for endpoint in endpoints:
         data = get_data(endpoint)
         if data:
