@@ -108,7 +108,7 @@ const StreamSourceMarkers: React.FC = () => {
             // console.log(station);
             <Marker icon={new Icon({ iconUrl: "/images/pin.png", iconSize: [32, 32], iconAnchor: [16, 32] })}
                 position={[station.latitude, station.longitude]}
-                key={i}>
+                key={station.id}>
                 <Popup>
                     Stream Info
                     {/* <StreamPopupContents>

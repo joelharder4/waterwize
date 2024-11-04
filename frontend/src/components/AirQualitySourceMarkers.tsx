@@ -84,7 +84,7 @@ const AirQualitySourceMarkers: React.FC = () => {
                         return (
                             <Marker icon={new Icon({ iconUrl: "/images/pin.png", iconSize: [32, 32], iconAnchor: [16, 32] })}
                                 position={[coords.latitude, coords.longitude]}
-                                key={i}>
+                                key={ex.id}>
                                 <Popup>
                                     <div>
                                         <b>Site:</b> {ex.siteId} at: {site.address}
