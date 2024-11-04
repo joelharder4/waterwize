@@ -104,7 +104,7 @@ const StreamSourceMarkers: React.FC = () => {
     // create a marker for each stream
     const markers = qualityData.map((qual, i) => {
         const station = streamData.filter((stream) => stream.station === qual.station)[0];
-        if (!(station === undefined)) {
+        if (station !== undefined) {
             // console.log(station);
             <Marker icon={new Icon({ iconUrl: "/images/pin.png", iconSize: [32, 32], iconAnchor: [16, 32] })}
                 position={[station.latitude, station.longitude]}
@@ -119,7 +119,7 @@ const StreamSourceMarkers: React.FC = () => {
             </Marker>
         }
         // console.log("Water Quality Data enty: ", qual, " has no entry in streams")
-    }).filter((m) => !(m === undefined))
+    }).filter((m) => m !== undefined)
     // console.log(markers)
     return markers
 }
