@@ -1,10 +1,11 @@
 import React, { useEffect, memo } from 'react';
-import { MapContainer, TileLayer, useMap } from 'react-leaflet';
+import { useMap, TileLayer, MapContainer } from 'react-leaflet';
 // import { Icon } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { GeoSearchControl, OpenStreetMapProvider } from 'leaflet-geosearch';
-import StreamSourceMarkers from './StreamSourceMarkers.tsx'
-import AirQualitySourceMarkers from './AirQualitySourceMarkers.tsx';
+import StreamSourceMarkers from './StreamSourceMarkers'
+import AirQualitySourceMarkers from './AirQualitySourceMarkers';
+import { LatLng } from 'leaflet';
 
 
 
@@ -27,7 +28,7 @@ export default memo(function Map() {
 
         const provider = new OpenStreetMapProvider();
 
-        const searchControl = new GeoSearchControl({
+        const searchControl = GeoSearchControl({
             provider: provider,
             showMarker: false,
             showPopup: false,
@@ -37,7 +38,7 @@ export default memo(function Map() {
 
         useEffect(() => {
             map.addControl(searchControl);
-            return () => map.removeControl(searchControl);
+            // return () => map.removeControl(searchControl);
         }, []);
 
         return null;
@@ -46,7 +47,7 @@ export default memo(function Map() {
 
     return (
         <section className='map' data-testid='leaflet-map'>
-            <MapContainer center={init_position} zoom={13} scrollWheelZoom={false}
+            <MapContainer center={new LatLng(init_position[0], init_position[1])} zoom={13} scrollWheelZoom={false}
                 style={{ "width": "100%", "height": "100%" }}>
                 <SearchField />
                 <TileLayer
