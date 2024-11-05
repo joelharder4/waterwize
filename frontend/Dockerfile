@@ -13,6 +13,11 @@ RUN npm install
 # Copy the rest of the application files to the container
 COPY . .
 
+# RUN apt-get update \
+#     && apt-get -y install dos2unix \
+#     && apt-get clean \
+#     && find . -type f -exec dos2unix {} \;
+
 # Expose the port the app runs on
 EXPOSE 3000
 

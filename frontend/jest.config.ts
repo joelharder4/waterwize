@@ -8,7 +8,7 @@ const config: Config = {
   setupFilesAfterEnv: process.env.JEST_DISABLE_INTEGRATION_SETUP ? [] : ['./jest.setup.ts'],
   transform: {
     '^.+\\.tsx?$': 'ts-jest',
-    '^.+\\.jsx?$': '@swc/jest',
+    // '^.+\\.jsx?$': '@swc/jest',
   },
   collectCoverageFrom: [
     "src/**/*.{tsx,ts}",
