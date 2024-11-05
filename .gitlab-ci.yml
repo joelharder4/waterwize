@@ -95,7 +95,7 @@ test-frontend:
   allow_failure: false
 
 test-fetcher:
-  state: test
+  stage: test
   image: python:3.11
   script:
     - echo "Running Fetcher Tests"
