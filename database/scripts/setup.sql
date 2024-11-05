@@ -128,15 +128,15 @@ END;
 CREATE PROCEDURE template_db.calculate_stream_parameter_averages()
 BEGIN
     INSERT INTO stream_parameter (parameter, parameter_code, unit, average)
-    select wqs.parameter_description,
+    SELECT wqs.parameter_description,
            wqs.parameter,
-           avg(wqs.result),
-           wqs.unit
-    from water_quality_sample AS wqs
-    group by wqs.parameter, wqs.unit;
+           wqs.unit,
+           AVG(wqs.result)
+    FROM water_quality_sample AS wqs
+    WHERE wqs.result != ''
+    GROUP BY wqs.parameter, wqs.unit;
 END;
 
 //
 
 DELIMITER ;
-
