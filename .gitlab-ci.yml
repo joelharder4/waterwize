@@ -30,8 +30,6 @@ build-backend:
     - when: always
   allow_failure: false
 
-
-
 ##############
 # LINT STAGE #
 ##############
@@ -96,6 +94,21 @@ test-frontend:
     - when: always
   allow_failure: false
 
+test-fetcher:
+  state: test
+  image: python:3.11
+  script:
+    - echo "Running Fetcher Tests"
+    - cd fetcher
+    - pip install -r requirements.txt
+    - python -m unittest discover -s . -p 'test_*.py'
+  artifacts:
+    paths:
+      - fetcher/test_reports
+  rules:
+    - when: always
+  allow_failure: false
+
 ###################
 # SONARQUBE STAGE #
 ###################
@@ -105,25 +118,25 @@ sonar_analysis_backend:
   stage: sonar_analysis
   script:
     - cd backend
-    - gradle build -x checkstyleMain -x checkstyleTest sonar -Dsonar.login=$SONAR_BACKEND_TOKEN  #must build because sonar needs  binaries for parts of the analysis
+    - gradle build -x checkstyleMain -x checkstyleTest sonar -Dsonar.login=$SONAR_BACKEND_TOKEN #must build because sonar needs  binaries for parts of the analysis
   allow_failure: false
   only:
-    - main 
+    - main
 
 sonar_analysis_frontend:
   image: sonarsource/sonar-scanner-cli:latest
   stage: sonar_analysis
   script:
     - cd frontend
-    - npm install  # Install project dependencies
-    - npm run build  # Compile TypeScript to JavaScript
-    - sonar-scanner 
-        -Dsonar.projectKey=aquametric_frontend
-        -Dsonar.sources=. 
-        -Dsonar.host.url=$SONAR_HOST_URL 
-        -Dsonar.login=$SONAR_FRONTEND_TOKEN
-        -Dsonar.qualitygate.wait=true
-        -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+    - npm install # Install project dependencies
+    - npm run build # Compile TypeScript to JavaScript
+    - sonar-scanner
+      -Dsonar.projectKey=aquametric_frontend
+      -Dsonar.sources=.
+      -Dsonar.host.url=$SONAR_HOST_URL
+      -Dsonar.login=$SONAR_FRONTEND_TOKEN
+      -Dsonar.qualitygate.wait=true
+      -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
   allow_failure: false
   only:
     - main
@@ -134,11 +147,11 @@ sonar_analysis_fetcher:
   script:
     - cd fetcher
     - sonar-scanner
-        -Dsonar.projectKey=aquametric_fetcher
-        -Dsonar.sources=.
-        -Dsonar.host.url=$SONAR_HOST_URL
-        -Dsonar.login=$SONAR_FETCHER_TOKEN
-        -Dsonar.qualitygate.wait=true
+      -Dsonar.projectKey=aquametric_fetcher
+      -Dsonar.sources=.
+      -Dsonar.host.url=$SONAR_HOST_URL
+      -Dsonar.login=$SONAR_FETCHER_TOKEN
+      -Dsonar.qualitygate.wait=true
   allow_failure: false
   only:
-    - main 
+    - main

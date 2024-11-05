@@ -62,6 +62,7 @@ def insert_air_emissions_data(data):
         WHERE address = ?;
     """
 
+    print(data[0])
     print("There are ", len(data), " row of the air emissions data.")
     site_id = 1
     failed_geocodes = set()
