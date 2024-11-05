@@ -109,6 +109,7 @@ sonar_analysis_backend:
   allow_failure: false
   only:
     - main 
+    - merge_requests
 
 sonar_analysis_frontend:
   image: sonarsource/sonar-scanner-cli:latest
@@ -127,6 +128,7 @@ sonar_analysis_frontend:
   allow_failure: false
   only:
     - main
+    - merge_requests
 
 sonar_analysis_fetcher:
   image: sonarsource/sonar-scanner-cli:latest
@@ -141,4 +143,5 @@ sonar_analysis_fetcher:
         -Dsonar.qualitygate.wait=true
   allow_failure: false
   only:
-    - main 
+    - main
+    - merge_requests 
