@@ -14,7 +14,7 @@ const StreamPopupContents: React.FC<StreamProps> = ({ stream, sample }) => {
             {stream.locationDescription}
             <br />
             Sample information:
-            Sample date: {sample.date}
+            Sample date: {new Date(sample.date).toLocaleDateString()}
             Parameter: {sample.parameter}
             <div>{sample.parameterDescription}</div>
             fieldNumber: {sample.fieldNumber}

@@ -1,7 +1,6 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import TimePeriodSelector from '../components/TimePeriodSelector.tsx';
+import TimePeriodSelector from '../components/TimePeriodSelector';
 
 describe("Time Period Selector Tests", () => {
 
