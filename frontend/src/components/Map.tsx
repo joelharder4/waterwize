@@ -38,7 +38,7 @@ export default memo(function Map() {
 
         useEffect(() => {
             map.addControl(searchControl);
-            map.removeControl(searchControl);
+            return () => { map.removeControl(searchControl); };
         }, []);
 
         return null;
