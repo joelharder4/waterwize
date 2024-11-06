@@ -20,7 +20,6 @@ class TestDataInsertion(unittest.TestCase):
 
     @patch("main.http.client.HTTPSConnection")
     def test_get_data(self, mock_https_connection):
-        # Mock the API response
         mock_connection = MagicMock()
         mock_https_connection.return_value = mock_connection
         mock_response = MagicMock()
