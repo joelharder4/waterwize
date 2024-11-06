@@ -97,14 +97,16 @@ test-frontend:
 test-fetcher:
   stage: test
   image: python:3.11
+  before_script:
+    - pip install -r requirements.txt
   script:
     - echo "Running Fetcher Tests"
     - cd fetcher
-    - pip install -r requirements.txt
-    - python -m unittest discover -s . -p 'test_*.py'
+    - python -m unittest discover -s tests -p '*.py'
   artifacts:
+    when: always
     paths:
-      - fetcher/test_reports
+      - test-reports/
   rules:
     - when: always
   allow_failure: false
