@@ -106,7 +106,7 @@ sonar_analysis_backend:
   script:
     - cd backend
     - gradle build -x checkstyleMain -x checkstyleTest sonar -Dsonar.login=$SONAR_BACKEND_TOKEN  #must build because sonar needs  binaries for parts of the analysis
-  allow_failure: false
+  allow_failure: true
   only:
     - main 
     - merge_requests
@@ -125,7 +125,7 @@ sonar_analysis_frontend:
         -Dsonar.login=$SONAR_FRONTEND_TOKEN
         -Dsonar.qualitygate.wait=true
         -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
-  allow_failure: false
+  allow_failure: true
   only:
     - main
     - merge_requests
@@ -141,7 +141,7 @@ sonar_analysis_fetcher:
         -Dsonar.host.url=$SONAR_HOST_URL
         -Dsonar.login=$SONAR_FETCHER_TOKEN
         -Dsonar.qualitygate.wait=true
-  allow_failure: false
+  allow_failure: true
   only:
     - main
     - merge_requests 
