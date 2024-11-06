@@ -97,11 +97,10 @@ test-frontend:
 test-fetcher:
   stage: test
   image: python:3.11
-  before_script:
-    - pip install -r requirements.txt
   script:
     - echo "Running Fetcher Tests"
     - cd fetcher
+    - pip install -r requirements.txt
     - python -m unittest discover -s tests -p '*.py'
   artifacts:
     when: always
