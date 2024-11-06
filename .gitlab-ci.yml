@@ -110,10 +110,10 @@ test-fetcher:
     reports:
       coverage_report:
         coverage_format: cobertura
-        path: coverage.xml
+        path: fetcher/coverage.xml
     paths:
-      - coverage.xml
-      - htmlcov/
+      - fetcher/coverage.xml
+      - fetcher/htmlcov/
   coverage: '/TOTAL.*\s+(\d+%)$/'
   rules:
     - when: always
