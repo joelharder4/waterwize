@@ -101,10 +101,18 @@ test-fetcher:
     - echo "Running Fetcher Tests"
     - cd fetcher
     - pip install -r requirements.txt
-    - python -m unittest discover -s . -p 'test_*.py'
+    - pip install coverage
+    - coverage run -m unittest discover -s . -p 'test_*.py'
+    - coverage report -m
+    - coverage xml -o coverage.xml
+    - coverahe html
   artifacts:
+    reports:
+      coberturs: coverage.xml
     paths:
-      - fetcher/test_reports
+      - coverage.xml
+      - htmlcov/
+  coverage: '/TOTAL.*\s+(\d+%)$/'
   rules:
     - when: always
   allow_failure: false

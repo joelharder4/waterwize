@@ -2,3 +2,4 @@ requests
 mysql-connector-python
 contextlib2
 python-dotenv
+coverage
