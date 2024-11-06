@@ -100,13 +100,18 @@ test-fetcher:
   script:
     - echo "Running Fetcher Tests"
     - cd fetcher
-    - mkdir -p test-reports
     - pip install -r requirements.txt
-    - python -m unittest discover -s tests -p '*.py' > test-reports/results.txt
+    - coverage run -m unittest discover -s tests -p '*.py'  
+    - coverage report
+    - mkdir -p test-reports
+    - coverage xml -o test-reports/coverage.xml
+    - coverage html -d test-reports/htmlcov
   artifacts:
     when: always
     paths:
       - fetcher/test-reports/
+    reports:
+      coverage_report: test-reports/coverage.xml
   rules:
     - when: always
   allow_failure: false
