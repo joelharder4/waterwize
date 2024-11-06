@@ -108,7 +108,7 @@ test-fetcher:
     - coverahe html
   artifacts:
     reports:
-      coberturs: coverage.xml
+      cobertura: coverage.xml
     paths:
       - coverage.xml
       - htmlcov/
