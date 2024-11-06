@@ -16,12 +16,16 @@ const useMap = (): UseMapReturn => ({
     removeControl: () => {return},
 });
 
-const TileLayer: FC = () => <div data-testid="TileLayer" />;
+const TileLayer: FC<{ children?: ReactNode }> = ({ children }) => {
+    return <div data-testid="TileLayer" >{children}</div>
+};
 
 const Marker: FC<{ children?: ReactNode }> = ({ children }) => (
     <div data-testid="Marker">{children}</div>
 );
 
-const Popup: FC = () => <div data-testid="Popup" />;
+const Popup: FC<{ children?: ReactNode }> = ({ children }) => (
+    <div data-testid="Popup">{children}</div>
+);
 
 export { MapContainer, TileLayer, Marker, Popup, useMap };
