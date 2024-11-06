@@ -110,8 +110,6 @@ test-fetcher:
     when: always
     paths:
       - fetcher/test-reports/
-    reports:
-      coverage_report: test-reports/coverage.xml
   rules:
     - when: always
   allow_failure: false
