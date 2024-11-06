@@ -12,13 +12,31 @@ version = '1.0'
 archivesBaseName="notes-app"
 
 
+sourceSets {
+    integrationTest {
+        java {
+            srcDir file('src/integration-test/java')
+        }
+        resources {
+            srcDir file('src/integration-test/resources')
+        }
+        compileClasspath += sourceSets.main.output + configurations.testRuntimeClasspath
+        runtimeClasspath += sourceSets.main.output + configurations.testRuntimeClasspath
+    }
+}
+
+configurations {
+    integrationTestImplementation.extendsFrom testImplementation
+    integrationTestRuntimeOnly.extendsFrom testRuntimeOnly
+}
+
 repositories {
     mavenCentral()
     jcenter()
 }
 
 jacoco {
-        toolVersion = "0.8.11"
+    toolVersion = "0.8.11"
 }
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
@@ -60,4 +78,20 @@ sonar {
    property "sonar.sources", "src/main/java"
    property "sonar.java.binaries", "build/classes/java/main"
  }
+}
+
+task unitTest(type: Test) {
+    useJUnitPlatform {
+        includeTags 'unit'
+    }
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+}
+
+task integrationTest(type: Test) {
+    useJUnitPlatform {
+        includeTags 'integration'
+    }
+    testClassesDirs = sourceSets.integrationTest.output.classesDirs
+    classpath = sourceSets.integrationTest.runtimeClasspath
 }
