@@ -100,12 +100,13 @@ test-fetcher:
   script:
     - echo "Running Fetcher Tests"
     - cd fetcher
+    - mkdir -p test-reports
     - pip install -r requirements.txt
-    - python -m unittest discover -s tests -p '*.py'
+    - python -m unittest discover -s tests -p '*.py' > test-reports/results.txt
   artifacts:
     when: always
     paths:
-      - test-reports/
+      - fetcher/test-reports/
   rules:
     - when: always
   allow_failure: false
