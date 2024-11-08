@@ -41,6 +41,7 @@
     "@emotion/styled": "^11.13.0",
     "@mui/material": "^6.1.2",
     "@mui/x-date-pickers": "^7.19.0",
+    "chart.js": "^4.4.6",
     "date-fns": "^2.30.0",
     "leaflet": "^1.9.4",
     "leaflet-geosearch": "^4.0.0",

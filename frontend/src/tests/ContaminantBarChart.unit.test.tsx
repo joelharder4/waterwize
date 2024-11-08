@@ -39,7 +39,7 @@ describe('Contaminant Bar Graph Chart Testing', () => {
 	});
 
 	test('testing if loading state is display initially', () => {
-		(getAllContaminants as jest.Mock).mockResolvedValueOnce(new Promise(() => { }));
+		(getAllContaminants as jest.Mock).mockResolvedValueOnce(new Promise(resolve => setTimeout(resolve, 100)));
 
 		render(<ContaminantBarChart />);
 
