@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Bar } from "react-chartjs-2";
-import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, LineElement, PointElement } from "chart.js";
-import { getAllContaminants } from '../services/ContaminantService.ts';
+import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, LineElement, PointElement, ChartData, ChartDataset } from "chart.js";
+import { getAllContaminants } from '../services/ContaminantService';
 
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, Title, Tooltip, Legend);
@@ -33,7 +33,7 @@ const ContaminantBarChart: React.FC = () => {
 	}, []);
 
 
-	const chartData = {
+	const chartData: ChartData<'bar'> = {
 		labels: contaminants.map(c => c.contaminant),
 		datasets: [
 			{
@@ -41,23 +41,25 @@ const ContaminantBarChart: React.FC = () => {
 				data: contaminants.map(c => c.averageMinimum),
 				borderWidth: 1,
 				backgroundColor: "#03a9f4",
-				barThickness: 30,
-				order: 2
+				barThickness: 15,
+				order: 2,
+				type: 'bar',
 			},
 			{
 				label: "Average Maximum",
 				data: contaminants.map(c => c.averageMaximum),
 				borderWidth: 1,
 				backgroundColor: "#ffa500",
-				barThickness: 30,
-				order: 2
+				barThickness: 15,
+				order: 2,
+				type: 'bar',
 			},
 			{
 				label: "Regulatory Limit",
 				data: contaminants.map(c => c.contaminantLimit),
-				type: 'line',
-				fill: false,
-				borderColor: "#ff5733",
+				type: 'bar',
+				//fill: false,
+				backgroundColor: "#D30000",
 				order: 1
 			},
 		],
@@ -83,6 +85,14 @@ const ContaminantBarChart: React.FC = () => {
 						size: 14,
 					},
 				},
+				grid: {
+					display: false,
+				},
+				ticks: {
+					autoSkip: true,
+					maxRotation: 90,
+					minRotation: 45,
+				},
 			},
 			y: {
 				title: {
@@ -94,6 +104,8 @@ const ContaminantBarChart: React.FC = () => {
 				},
 			},
 		},
+		barPercentage: 0.7,
+		categoryPercentage: 0.9,
 	};
 
 	if (contaminants.length === 0) {
