@@ -11,12 +11,9 @@ class TestDataInsertion(unittest.TestCase):
         mock_cursor = MagicMock()
         mock_get_db.return_value.__enter__.return_value = mock_cursor
         sample_data = [{'id': 1, 'site_id': 1, 'Type of Exceedance': 'Test', 'Exceedance Start Date': '2020-10-10', 'Exceedance End Date': '2021-04-10', 'Contaminant': 'Co2', 'Contaminant Limit': 'Test', 'Contaminant Unit': 'Test', 'Limit Frequency': 'Test', 'No of Exceedances': 10, 'Quantity Minimum*': 1.2, 'Quantity Maximum*': 6.4, 'Facility Action': None, 'Ministry Action': None, 'Air Dispersion Modeling': None, 'Site Address': '123 Test St', 'last_updated': '2024-11-01', '\ufeffFacility Owner': 'Test Owner', 'Site Municipality': 'Test City', 'District': 'Test District', 'Sector': 'Industrial'}]
-
         main.insert_air_emissions_data(sample_data)
-
-        # Assert if insert statements were called on cursor
         self.assertTrue(mock_cursor.execute.called)
-        self.assertEqual(mock_cursor.execute.call_count, 3)  # Replace 3 with the actual number of insertions expected
+        self.assertEqual(mock_cursor.execute.call_count, 3)
 
     @patch("main.http.client.HTTPSConnection")
     def test_get_data(self, mock_https_connection):
@@ -34,13 +31,59 @@ class TestDataInsertion(unittest.TestCase):
         self.assertEqual(data, [{"id": 1}])
         mock_connection.request.assert_called_with("GET", endpoint, headers={'Apikey': main.api_key})
 
-    def test_insert_wastewater_data(self):
+    @patch("main.get_db")
+    def test_insert_wastewater_data(self, mock_get_db):
+        mock_cursor = MagicMock()
+        mock_get_db.return_value.__enter__.return_value = mock_cursor
 
-        pass
+        sample_data = [{
+            'id': 1,
+            'last_updated': '2024-11-01',
+            'Works Name': 'Test Works',
+            'Company Code': 'TC',
+            'Municipality': 'Test City',
+            'SAMPLEDATE': '2023-10-10',
+            'Control Point Name': 'CP1',
+            'Control Point ID': 101,
+            'Parameter Name': 'pH',
+            'Parameter Reported As': 'Test',
+            'Frequency': 'Monthly',
+            'Result Structure': 'Single',
+            'Component Type': 'Type1',
+            'Value': 7.5,
+            'Unit of Measure': 'pH units',
+            'Regulation': 'Reg1'
+        }]
+        main.insert_wastewater_data(sample_data)
+        self.assertTrue(mock_cursor.execute.called)
+        self.assertEqual(mock_cursor.execute.call_count, 1)
 
-    def test_calculate_contaminant_averages(self):
 
-        pass
+    @patch("main.get_db")
+    def test_insert_water_quality_samples(self, mock_get_db):
+        mock_cursor = MagicMock()
+        mock_get_db.return_value.__enter__.return_value = mock_cursor
+
+        sample_data = [{
+            'id': 1,
+            'last_updated': '2024-11-01',
+            '\ufeffSTATION': 'Station1',
+            'PARM': 'Parameter1',
+            'PARM_DESCRIPTION': 'Description1',
+            'DATE_YYYYMMDD': '2023-10-10',
+            'TIME_HH:MM': '12:00',
+            'FIELD_NO': 'Field1',
+            'REMARK_CODE': 'Remark1',
+            'RESULT': 'Result1',
+            'VALUQUALIFI': 'Qualifier1',
+            'UNITS': 'Units1',
+            'ANALMETHOD': 'Method1'
+        }]
+
+        main.insert_water_quality_samples(sample_data)
+        self.assertTrue(mock_cursor.execute.called)
+        self.assertEqual(mock_cursor.execute.call_count, 1)
+
 
 if __name__ == "__main__":
     unittest.main()
