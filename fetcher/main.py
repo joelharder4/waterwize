@@ -169,6 +169,13 @@ def calculate_contaminant_averages():
         cursor.execute("CALL calculate_contaminant_averages();");
 
 def insert_data(data, endpoint):
+
+    endpoints = [
+        "/data/Air_Emissions_By_Site",
+        "/data/Stream_Water_Quality_Monitoring",
+        "/data/Stream_Water_Quality",
+        "/data/Industrial_Wastewater_By_Facility",
+    ]
     if endpoint == endpoints[0]: # Air Emissions By Site
         insert_air_emissions_data(data)
     elif endpoint == endpoints[1]: # Stream Water Quality Monitoring
