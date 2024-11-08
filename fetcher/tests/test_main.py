@@ -84,6 +84,55 @@ class TestDataInsertion(unittest.TestCase):
         self.assertTrue(mock_cursor.execute.called)
         self.assertEqual(mock_cursor.execute.call_count, 1)
 
+    @patch("main.get_db")
+    def test_insert_stream_monitoring_data(self, mock_get_db):
+        mock_cursor = MagicMock()
+        mock_get_db.return_value.__enter__.return_value = mock_cursor
+
+        sample_data = [{
+            'id': 1,
+            'last_updated': '2024-11-01',
+            'STATION': 'Station1',
+            'NAME': 'River1',
+            'LATITUDE': 43.5448,
+            'LONGITUDE': -80.2482,
+            'LOCATION': 'Test Location',
+            'FIRST_YR': 2000,
+            'LAST_YR': 2023
+        }]
+
+        main.insert_stream_monitoring_data(sample_data)
+        self.assertTrue(mock_cursor.execute.called)
+        self.assertEqual(mock_cursor.execute.call_count, 1)
+
+    @patch("main.get_db")
+    def test_calculate_contaminant_averages(self, mock_get_db):
+        mock_cursor = MagicMock()
+        mock_get_db.return_value.__enter__.return_value = mock_cursor
+
+        main.calculate_contaminant_averages()
+
+        mock_cursor.execute.assert_called_once_with("CALL calculate_contaminant_averages();")
+
+
+    @patch("main.http.client.HTTPSConnection")
+    def test_get_data_error_handling(self, mock_https_connection):
+        # Simulate an HTTP error response
+        mock_connection = MagicMock()
+        mock_https_connection.return_value = mock_connection
+        mock_response = MagicMock()
+        mock_response.status = 404
+        mock_response.reason = 'Not Found'
+        mock_response.read.return_value = b''
+        mock_connection.getresponse.return_value = mock_response
+
+        endpoint = "/data/invalid_endpoint"
+        data = main.get_data(endpoint)
+
+        self.assertEqual(data, [])
+        mock_connection.request.assert_called_with("GET", endpoint, headers={'Apikey': main.api_key})
+
+
 
 if __name__ == "__main__":
     unittest.main()
