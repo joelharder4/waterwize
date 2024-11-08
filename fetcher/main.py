@@ -107,7 +107,7 @@ def insert_wastewater_data(data):
             unit_of_measure, regulation
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """
-    print(data[0])
+    #print(data[0])
     print("There are ", len(data), " row of the industrial wastewater data.")
     print("Inserting 2500 of them.")
     with get_db() as cursor:
@@ -131,7 +131,7 @@ def insert_stream_monitoring_data(data):
             first_record, last_record
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     """
-    print(data[0])
+    #print(data[0])
     print("Inserting ", len(data), " rows into the stream table.")
     with get_db() as cursor:
         for row in data:
@@ -148,7 +148,7 @@ def insert_water_quality_samples(data):
             field_number, remark_code, result, qualifier, unit, analytical_method
         ) VALUES (?, ?, ?, ?, ?, DATE(?), TIME(?), ?, ?, ?, ?, ?, ?)
     """
-    print(data[0])
+    #print(data[0])
     print("There are ", len(data), " row of the water quality sample data.")
     print("Inserting 2500 of them.")
     with get_db() as cursor:
