@@ -112,6 +112,7 @@ test-fetcher:
       - fetcher/test-reports/
   rules:
     - when: always
+  coverage: '/TOTAL.*\s+(\d+\%)$/'
   allow_failure: false
 
 ###################
