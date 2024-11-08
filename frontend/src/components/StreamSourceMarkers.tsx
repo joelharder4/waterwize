@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Marker, Popup } from 'react-leaflet';
 import { Icon } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { getAllStreams } from '../services/StreamService.ts';
-import { getAllWaterQualitySamples } from '../services/WaterQualitySampleService.ts';
+import { getAllStreams } from '../services/StreamService';
+import { getAllWaterQualitySamples } from '../services/WaterQualitySampleService';
 import { Stream } from '../types/Stream';
-import { WaterQualitySample } from '../types/WaterQualitySample.ts';
+import { WaterQualitySample } from '../types/WaterQualitySample';
 // import StreamPopupContents from './StreamPopupContent.tsx';
 
 const StreamSourceMarkers: React.FC = () => {
@@ -121,7 +121,9 @@ const StreamSourceMarkers: React.FC = () => {
         // console.log("Water Quality Data enty: ", qual, " has no entry in streams")
     }).filter((m) => !(m === undefined))
     // console.log(markers)
-    return markers
+    return (<>
+        {markers}
+    </>);
 }
 
 export default StreamSourceMarkers;
