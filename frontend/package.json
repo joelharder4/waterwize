@@ -41,45 +41,12 @@
     "@emotion/styled": "^11.13.0",
     "@mui/material": "^6.1.2",
     "@mui/x-date-pickers": "^7.19.0",
-    "chart.js": "^4.4.6",
     "date-fns": "^2.30.0",
     "leaflet": "^1.9.4",
     "leaflet-geosearch": "^4.0.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-leaflet": "^4.2.1"
-  },
-  "jest": {
-    "collectCoverageFrom": [
-      "src/**/*.{tsx, ts}"
-    ],
-    "coverageReporters": [
-      [
-        "text",
-        {
-          "file": "coverage.txt"
-        }
-      ],
-      [
-        "text-summary",
-        {
-          "file": "coverage-summary.txt"
-        }
-      ],
-      [
-        "lcov",
-        {
-          "file": "lcov.info"
-        }
-      ]
-    ],
-    "transformIgnorePatterns": [
-      "<rootDir>/node_modules/(?!react-leaflet)/"
-    ],
-    "moduleNameMapper": {
-      "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/src/tests/__mocks__/fileMock.js",
-      "\\.(css|less)$": "<rootDir>/src/tests/__mocks__/fileMock.js"
-    }
   },
   "browserslist": {
     "production": [
