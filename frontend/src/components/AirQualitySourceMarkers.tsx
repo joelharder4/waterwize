@@ -74,7 +74,7 @@ const AirQualitySourceMarkers: React.FC = () => {
                 return;
             }
             if (!loadingExceedances && !loadingContaminants) {
-                const marks = await Promise.all(exceedanceData.map(async (ex, i) => {
+                const marks = await Promise.all(exceedanceData.map(async (ex) => {
                     try {
                         const site = await getSite(ex.siteId);
                         const coords = await getSiteLocationByAddress(site.address);
@@ -84,7 +84,7 @@ const AirQualitySourceMarkers: React.FC = () => {
                         return (
                             <Marker icon={new Icon({ iconUrl: "/images/pin.png", iconSize: [32, 32], iconAnchor: [16, 32] })}
                                 position={[coords.latitude, coords.longitude]}
-                                key={i}>
+                                key={ex.id}>
                                 <Popup>
                                     <div>
                                         <b>Site:</b> {ex.siteId} at: {site.address}

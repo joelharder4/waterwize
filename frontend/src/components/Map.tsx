@@ -10,7 +10,7 @@ import { LatLng } from 'leaflet';
 
 
 //export default function Map({addresses}: MapProps) {
-export default memo(function Map() {
+export default memo(function WaterWizeMap() {
 
     // const addresses = ["Reynolds Walk, Guelph, ON", "290 Bremner Blvd, Toronto, ON"]
     const popups = [
