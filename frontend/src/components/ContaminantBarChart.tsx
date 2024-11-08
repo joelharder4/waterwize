@@ -58,6 +58,7 @@ const ContaminantBarChart: React.FC = () => {
 				label: "Regulatory Limit",
 				data: contaminants.map(c => c.contaminantLimit),
 				type: 'bar',
+				barThickness: 15,
 				//fill: false,
 				backgroundColor: "#D30000",
 				order: 1

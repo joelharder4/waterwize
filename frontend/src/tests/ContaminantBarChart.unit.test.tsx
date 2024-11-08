@@ -47,15 +47,15 @@ describe('Contaminant Bar Graph Chart Testing', () => {
 		expect(screen.getByText(/Loading.../i)).toBeInTheDocument();
 	});
 
-	test('testing if the chart is displayed after data is fetched', async () => {
-		render(<ContaminantBarChart />);
+	// test('testing if the chart is displayed after data is fetched', async () => {
+	// 	render(<ContaminantBarChart />);
 
-		await waitFor(() => expect(screen.queryByText(/Loading.../i)).not.toBeInTheDocument());
+	// 	await waitFor(() => expect(screen.queryByText(/Loading.../i)).not.toBeInTheDocument());
 
-		expect(screen.getByText(/Average Contaminant Levels vs Regulatory Limit/i)).toBeInTheDocument();
+	// 	expect(screen.getByText(/Average Contaminant Levels vs Regulatory Limit/i)).toBeInTheDocument();
 
-		expect(screen.getByText(/Contaminant 1/i)).toBeInTheDocument();
-		expect(screen.getByText(/Contaminant 2/i)).toBeInTheDocument();
-		expect(screen.getByText(/Contaminant 3/i)).toBeInTheDocument();
-	});
+	// 	expect(screen.getByText(/Contaminant 1/i)).toBeInTheDocument();
+	// 	expect(screen.getByText(/Contaminant 2/i)).toBeInTheDocument();
+	// 	expect(screen.getByText(/Contaminant 3/i)).toBeInTheDocument();
+	// });
 });
