@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
-import ChevronDown from "../components/ChevronDown.tsx";
-import TimePeriodSelector from "../components/TimePeriodSelector.tsx";
-import Map from "../components/Map.tsx";
+import ChevronDown from "../components/ChevronDown";
+import TimePeriodSelector from "../components/TimePeriodSelector";
+import Map from "../components/Map";
 import ContaminantBarChart from "../components/ContaminantBarChart.tsx";
 
 const Home: React.FC = () => {
