@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Marker, Popup } from 'react-leaflet';
 import { Icon } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { getAllStreams } from '../services/StreamService.ts';
-import { getAllWaterQualitySamples } from '../services/WaterQualitySampleService.ts';
+import { getAllStreams } from '../services/StreamService';
+import { getAllWaterQualitySamples } from '../services/WaterQualitySampleService';
 import { Stream } from '../types/Stream';
-import { WaterQualitySample } from '../types/WaterQualitySample.ts';
+import { WaterQualitySample } from '../types/WaterQualitySample';
 // import StreamPopupContents from './StreamPopupContent.tsx';
 
 const StreamSourceMarkers: React.FC = () => {
@@ -102,13 +102,13 @@ const StreamSourceMarkers: React.FC = () => {
     // });
 
     // create a marker for each stream
-    const markers = qualityData.map((qual, i) => {
+    const markers = qualityData.map((qual) => {
         const station = streamData.filter((stream) => stream.station === qual.station)[0];
-        if (!(station === undefined)) {
+        if (station !== undefined) {
             // console.log(station);
             <Marker icon={new Icon({ iconUrl: "/images/pin.png", iconSize: [32, 32], iconAnchor: [16, 32] })}
                 position={[station.latitude, station.longitude]}
-                key={i}>
+                key={station.id}>
                 <Popup>
                     Stream Info
                     {/* <StreamPopupContents>
@@ -119,9 +119,11 @@ const StreamSourceMarkers: React.FC = () => {
             </Marker>
         }
         // console.log("Water Quality Data enty: ", qual, " has no entry in streams")
-    }).filter((m) => !(m === undefined))
+    }).filter((m) => m !== undefined)
     // console.log(markers)
-    return markers
+    return (<>
+        {markers}
+    </>);
 }
 
 export default StreamSourceMarkers;

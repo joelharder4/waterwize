@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Marker, Popup } from 'react-leaflet';
 import { Icon } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { getAllExceedances } from '../services/ExceedanceSercive.ts';
+import { getAllExceedances } from '../services/ExceedanceSercive';
 import { Exceedance } from '../types/Exceedance';
-import { getSite } from '../services/SiteService.ts';
-import { getSiteLocationByAddress } from '../services/SiteLocationService.ts';
-import { getAllContaminants } from '../services/ContaminantService.ts';
-import { Contaminants } from '../types/Contaminants.ts';
+import { getSite } from '../services/SiteService';
+import { getSiteLocationByAddress } from '../services/SiteLocationService';
+import { getAllContaminants } from '../services/ContaminantService';
+import { Contaminants } from '../types/Contaminants';
 
 const AirQualitySourceMarkers: React.FC = () => {
     const [exceedanceData, setExceedanceData] = useState<Exceedance[]>([])
@@ -74,7 +74,7 @@ const AirQualitySourceMarkers: React.FC = () => {
                 return;
             }
             if (!loadingExceedances && !loadingContaminants) {
-                const marks = await Promise.all(exceedanceData.map(async (ex, i) => {
+                const marks = await Promise.all(exceedanceData.map(async (ex) => {
                     try {
                         const site = await getSite(ex.siteId);
                         const coords = await getSiteLocationByAddress(site.address);
@@ -84,7 +84,7 @@ const AirQualitySourceMarkers: React.FC = () => {
                         return (
                             <Marker icon={new Icon({ iconUrl: "/images/pin.png", iconSize: [32, 32], iconAnchor: [16, 32] })}
                                 position={[coords.latitude, coords.longitude]}
-                                key={i}>
+                                key={ex.id}>
                                 <Popup>
                                     <div>
                                         <b>Site:</b> {ex.siteId} at: {site.address}
@@ -97,15 +97,15 @@ const AirQualitySourceMarkers: React.FC = () => {
                                         <br />
                                         <b>Minimum: </b>{ex.quantityMinimum} {ex.contaminantUnit}
                                         <br />
-                                        <b>avg: </b> {contaminant.averageMinimum} {contaminant.unit}
+                                        <b>avg: </b> {contaminant?.averageMinimum} {contaminant?.unit}
                                         <br />
                                         <b>Maximum: </b> {ex.quantityMaximum} {ex.contaminantUnit}
                                         <br />
-                                        <b>avg: </b> {contaminant.averageMaximum} {contaminant.unit}
+                                        <b>avg: </b> {contaminant?.averageMaximum} {contaminant?.unit}
                                         <br />
-                                        <b>Start Date: </b> {ex.startDate}
+                                        <b>Start Date: </b> {new Date(ex.startDate).toLocaleDateString()}
                                         <br />
-                                        <b>End Date: </b> {ex.endDate}
+                                        <b>End Date: </b> {new Date(ex.endDate).toLocaleDateString()}
                                     </div>
                                 </Popup>
                             </Marker>)
@@ -123,7 +123,9 @@ const AirQualitySourceMarkers: React.FC = () => {
         };
         mapIcons()
     })
-    return markers
+    return (<>
+        {markers}
+    </>);
 }
 
 export default AirQualitySourceMarkers

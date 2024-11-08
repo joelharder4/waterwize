@@ -26,9 +26,9 @@ def get_db(autoCommit=True):
     while triesRemaining > 0 and not connection:
         try:
             connection = mysql.connector.connect(**config, autocommit=autoCommit)
-        except:
+        except mysql.connector.Error as e:
             triesRemaining -= 1
-            print(f"Failed to connect to the database. {triesRemaining} tries remaining...")
+            print(f"Failed to connect to the database. {triesRemaining} tries remaining... \n{e}")
             sleep(5)
     
     if not connection:
