@@ -112,7 +112,9 @@ def insert_wastewater_data(data):
     print("Inserting 2500 of them.")
     with get_db() as cursor:
         # for row in data:
-        for i in range (2500):
+        for i, row in enumerate(data):
+            if i >= 2500:
+                break
             row = data[i]
             cursor.execute(query, (
                 row['id'], row['last_updated'], row['Works Name'], row['Company Code'], row['Municipality'],
@@ -151,7 +153,9 @@ def insert_water_quality_samples(data):
     print("Inserting 2500 of them.")
     with get_db() as cursor:
         # for row in data:
-        for i in range (2500):
+        for i,row in enumerate(data):
+            if i >= 2500:
+                break
             row = data[i]
             cursor.execute(query, (
                 row['id'], row['last_updated'], row['\ufeffSTATION'], row['PARM'], row['PARM_DESCRIPTION'],

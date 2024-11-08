@@ -80,6 +80,8 @@ class TestDataInsertion(unittest.TestCase):
             'ANALMETHOD': 'Method1'
         }]
 
+        sample_data =
+
         main.insert_water_quality_samples(sample_data)
         self.assertTrue(mock_cursor.execute.called)
         self.assertEqual(mock_cursor.execute.call_count, 1)
