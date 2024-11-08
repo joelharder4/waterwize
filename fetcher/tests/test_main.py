@@ -114,6 +114,20 @@ class TestDataInsertion(unittest.TestCase):
 
         mock_cursor.execute.assert_called_once_with("CALL calculate_contaminant_averages();")
 
+    @patch("main.http.client.HTTPSConnection")
+    def test_get_data(self, mock_https_connection):
+        mock_connection = MagicMock()
+        mock_https_connection.return_value = mock_connection
+        mock_response = MagicMock()
+        mock_response.status = 200
+        mock_response.read.return_value = json.dumps([{"id": 1}]).encode('utf-8')
+        mock_connection.getresponse.return_value = mock_response
+
+        endpoint = "/data/test_endpoint"
+        data = main.get_data(endpoint)
+
+        self.assertEqual(data, [{"id": 1}])
+        mock_connection.request.assert_called_with("GET", endpoint, headers={'Apikey': main.api_key})
 
     @patch("main.http.client.HTTPSConnection")
     def test_get_data_error_handling(self, mock_https_connection):
@@ -132,6 +146,94 @@ class TestDataInsertion(unittest.TestCase):
         self.assertEqual(data, [])
         mock_connection.request.assert_called_with("GET", endpoint, headers={'Apikey': main.api_key})
 
+    @patch("main.http.client.HTTPSConnection")
+    def test_get_data_exception_handling(self, mock_https_connection):
+        # Simulate an exception during the HTTP request
+        mock_https_connection.side_effect = Exception("Network error")
+
+        endpoint = "/data/test_endpoint"
+        data = main.get_data(endpoint)
+
+        self.assertEqual(data, [])
+
+    @patch("main.get_db")
+    @patch("main.gcode.geocode")
+    def test_insert_air_emissions_data_geocoding(self, mock_geocode, mock_get_db):
+        mock_cursor = MagicMock()
+        mock_get_db.return_value.__enter__.return_value = mock_cursor
+        # Simulate geocoding failure
+        mock_geocode.return_value = None
+
+        sample_data = [{
+            'id': 1,
+            'site_id': 1,
+            'Type of Exceedance': 'Test',
+            'Exceedance Start Date': '2020-10-10',
+            'Exceedance End Date': '2021-04-10',
+            'Contaminant': 'Co2',
+            'Contaminant Limit': 'Test',
+            'Contaminant Unit': 'Test',
+            'Limit Frequency': 'Test',
+            'No of Exceedances': 10,
+            'Quantity Minimum*': 1.2,
+            'Quantity Maximum*': 6.4,
+            'Facility Action': None,
+            'Ministry Action': None,
+            'Air Dispersion Modeling': None,
+            'Site Address': 'Unknown Address',
+            'last_updated': '2024-11-01',
+            '\ufeffFacility Owner': 'Test Owner',
+            'Site Municipality': 'Test City',
+            'District': 'Test District',
+            'Sector': 'Industrial'
+        }]
+
+        main.insert_air_emissions_data(sample_data)
+
+        # Check that geocode was called
+        mock_geocode.assert_called_once_with('Unknown Address')
+        # Ensure that the execute method was still called for inserting data
+        self.assertTrue(mock_cursor.execute.called)
+        self.assertGreaterEqual(mock_cursor.execute.call_count, 2)
+
+    @patch("main.get_db")
+    def test_insert_functions_with_empty_data(self, mock_get_db):
+        mock_cursor = MagicMock()
+        mock_get_db.return_value.__enter__.return_value = mock_cursor
+
+        # Test with empty data lists
+        main.insert_air_emissions_data([])
+        main.insert_wastewater_data([])
+        main.insert_stream_monitoring_data([])
+        main.insert_water_quality_samples([])
+
+        # Ensure that execute was not called since there's no data
+        self.assertFalse(mock_cursor.execute.called)
+
+    @patch("main.get_data")
+    @patch("main.insert_air_emissions_data")
+    @patch("main.insert_stream_monitoring_data")
+    @patch("main.insert_water_quality_samples")
+    @patch("main.insert_wastewater_data")
+    def test_insert_data(self, mock_insert_wastewater, mock_insert_water_quality,
+                         mock_insert_stream_monitoring, mock_insert_air_emissions, mock_get_data):
+        # Prepare mock data
+        mock_get_data.return_value = [{"id": 1}]
+        # Test each endpoint
+        endpoints = [
+            "/data/Air_Emissions_By_Site",
+            "/data/Stream_Water_Quality_Monitoring",
+            "/data/Stream_Water_Quality",
+            "/data/Industrial_Wastewater_By_Facility",
+        ]
+        for endpoint in endpoints:
+            main.insert_data(mock_get_data.return_value, endpoint)
+
+        # Assert that the correct insert functions were called
+        mock_insert_air_emissions.assert_called_once_with(mock_get_data.return_value)
+        mock_insert_stream_monitoring.assert_called_once_with(mock_get_data.return_value)
+        mock_insert_water_quality.assert_called_once_with(mock_get_data.return_value)
+        mock_insert_wastewater.assert_called_once_with(mock_get_data.return_value)
 
 
 if __name__ == "__main__":
