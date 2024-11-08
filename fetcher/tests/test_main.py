@@ -162,6 +162,7 @@ class TestDataInsertion(unittest.TestCase):
         mock_cursor = MagicMock()
         mock_get_db.return_value.__enter__.return_value = mock_cursor
         # Simulate geocoding failure
+        mock_cursor.fetchone.return_value = None
         mock_geocode.return_value = None
 
         sample_data = [{
