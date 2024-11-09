@@ -3,13 +3,14 @@ import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 // import { Icon } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { GeoSearchControl, OpenStreetMapProvider } from 'leaflet-geosearch';
-import StreamSourceMarkers from './StreamSourceMarkers.tsx'
-import AirQualitySourceMarkers from './AirQualitySourceMarkers.tsx';
+import StreamSourceMarkers from './StreamSourceMarkers';
+import AirQualitySourceMarkers from './AirQualitySourceMarkers';
+import { LatLng } from 'leaflet';
 
 
 
 //export default function Map({addresses}: MapProps) {
-export default memo(function Map() {
+export default memo(function WaterWizeMap() {
 
     // const addresses = ["Reynolds Walk, Guelph, ON", "290 Bremner Blvd, Toronto, ON"]
     const popups = [
@@ -27,7 +28,7 @@ export default memo(function Map() {
 
         const provider = new OpenStreetMapProvider();
 
-        const searchControl = new GeoSearchControl({
+        const searchControl = GeoSearchControl({
             provider: provider,
             showMarker: false,
             showPopup: false,
@@ -37,7 +38,7 @@ export default memo(function Map() {
 
         useEffect(() => {
             map.addControl(searchControl);
-            return () => map.removeControl(searchControl);
+            return () => { map.removeControl(searchControl); };
         }, []);
 
         return null;
@@ -46,7 +47,7 @@ export default memo(function Map() {
 
     return (
         <section className='map' data-testid='leaflet-map'>
-            <MapContainer center={init_position} zoom={13} scrollWheelZoom={false}
+            <MapContainer center={new LatLng(init_position[0], init_position[1])} zoom={13} scrollWheelZoom={false}
                 style={{ "width": "100%", "height": "100%" }}>
                 <SearchField />
                 <TileLayer
@@ -54,16 +55,9 @@ export default memo(function Map() {
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
 
-                {/* {
-                    popups.map((popup, i) =>
-                        <Marker icon={new Icon({ iconUrl: "/images/pin.png", iconSize: [32, 32], iconAnchor: [16, 32] })} position={popup} key={i}>
-                            <Popup>
-                                Customizable.
-                            </Popup>
-                        </Marker>
-                    )} */}
                 <StreamSourceMarkers />
                 <AirQualitySourceMarkers />
+
             </MapContainer>
         </section>
     );

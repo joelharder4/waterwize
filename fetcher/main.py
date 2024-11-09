@@ -12,7 +12,7 @@ def insert_air_emissions_data(data):
         INSERT INTO site (
             id, last_updated, owner, address, municipality,
             district, sector
-        ) VALUES (?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (%s, %s, %s, %s, %s, %s, %s)
         ON DUPLICATE KEY UPDATE
             owner =        IF(VALUES(last_updated) > last_updated, VALUES(owner), owner),
             address =      IF(VALUES(last_updated) > last_updated, VALUES(address), address),
@@ -28,7 +28,7 @@ def insert_air_emissions_data(data):
             contaminant_limit, contaminant_unit, limit_frequency, number_of_exceedances,
             quantity_minimum, quantity_maximum, internal_action, external_action,
             air_dispersion_modeling, last_updated
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         ON DUPLICATE KEY UPDATE
             site_id =                 IF(VALUES(last_updated) > last_updated, VALUES(site_id), site_id),
             exceedance_type =         IF(VALUES(last_updated) > last_updated, VALUES(exceedance_type), exceedance_type),
@@ -50,22 +50,22 @@ def insert_air_emissions_data(data):
     insert_locations = """
         INSERT INTO site_location 
             (address, latitude, longitude)
-        VALUES (?, ?, ?)
+        VALUES (%s, %s, %s)
         ON DUPLICATE KEY UPDATE
             latitude = VALUES(latitude),
             longitude = VALUES(longitude);
     """
-    
+
     query_locations = """
         SELECT 1
         FROM site_location
-        WHERE address = ?;
+        WHERE address = %s;
     """
 
-    print("There are ", len(data), " row of the air emissions data.")
+    # print("There are ", len(data), " row of the air emissions data.")
     site_id = 1
     failed_geocodes = set()
-    
+
     with get_db() as cursor:
         for row in data:
             address = row['Site Address']
@@ -73,7 +73,7 @@ def insert_air_emissions_data(data):
             location = cursor.fetchone()
             if not location and address not in failed_geocodes:
                 newLocation = gcode.geocode(address)
-                
+
                 if newLocation:
                     cursor.execute(insert_locations, (address, newLocation.lat, newLocation.lon))
                     print(f"New location geocoded: {newLocation}")
@@ -81,85 +81,135 @@ def insert_air_emissions_data(data):
                     print(f"Failed to geocode '{address}'")
                     failed_geocodes.add(address)
                 sleep(0.3) # We are limited to 3 requests per second
-            
-            cursor.execute(insert_sites, (
-                site_id, row['last_updated'], row['\ufeffFacility Owner'], address,
-                row['Site Municipality'], row['District'], row['Sector']
-            ))
 
-            cursor.execute(insert_exceedances, (
-                row['id'], site_id, row['Type of Exceedance'],
-                row['Exceedance Start Date'], row['Exceedance End Date'], row['Contaminant'],
-                row['Contaminant Limit'], row['Contaminant Unit'].strip(), row['Limit Frequency'],
-                row['No of Exceedances'], row['Quantity Minimum*'], row['Quantity Maximum*'],
-                row['Facility Action'], row['Ministry Action'], row['Air Dispersion Modeling'],
-                row['last_updated']
-            ))
+            site_data = []
+            site_data.append((
+                site_id,
+                row['last_updated'],
+                row['\ufeffFacility Owner'],
+                address,
+                row['Site Municipality'],
+                row['District'],
+                row['Sector']))
 
-            site_id = site_id + 1
+            exceedance_data = []
+            exceedance_data.append((
+                row['id'],
+                site_id,
+                row['Type of Exceedance'],
+                row['Exceedance Start Date'],
+                row['Exceedance End Date'],
+                row['Contaminant'],
+                row['Contaminant Limit'],
+                row['Contaminant Unit'].strip(),
+                row['Limit Frequency'],
+                row['No of Exceedances'],
+                row['Quantity Minimum*'],
+                row['Quantity Maximum*'],
+                row['Facility Action'],
+                row['Ministry Action'],
+                row['Air Dispersion Modeling'],
+                row['last_updated']))
+
+            site_id = site_id + 1;
+
+            cursor.executemany(insert_sites, site_data)
+            cursor.executemany(insert_exceedances, exceedance_data)
+
 
 def insert_wastewater_data(data):
+
     query = """
         INSERT INTO industrial_wastewater (
             id, last_updated, facility, company_code, municipality, sample_date, control_point, control_point_id,
             parameter_name, parameter_reported_as, frequency, result_structure, component_type, value,
             unit_of_measure, regulation
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
     """
 
-    print("There are ", len(data), " row of the industrial wastewater data.")
-    print("Inserting 2500 of them.")
-    with get_db() as cursor:
-        # for row in data:
-        for i in range (2500):
-            row = data[i]
-            cursor.execute(query, (
-                row['id'], row['last_updated'], row['Works Name'], row['Company Code'], row['Municipality'],
-                row['SAMPLEDATE'], row['Control Point Name'], row['Control Point ID'], row['Parameter Name'],
-                row['Parameter Reported As'], row['Frequency'], row['Result Structure'],
-                row['Component Type'], row['Value'], row['Unit of Measure'],
-                row['Regulation']
-            ))
+    list_data = [(
+        row["id"],
+        row["last_updated"],
+        # row["SECTOR"], # this field isn't used.
+        row["Works Name"],
+        row["Company Code"],
+        row["Municipality"],
+        row["SAMPLEDATE"],
+        row["Control Point Name"],
+        row["Control Point ID"],
+        row["Parameter Name"],
+        row["Parameter Reported As"],
+        row["Frequency"],
+        row["Result Structure"],
+        row["Component Type"],
+        row["Value"],
+        row["Unit of Measure"],
+        row["Regulation"],
+    ) for row in data]
+
+    with get_db(False) as cursor:
+        cursor.executemany(query, list_data)
 
 def insert_stream_monitoring_data(data):
     query = """
         INSERT INTO stream (
             id, last_updated, station, name, latitude, longitude, location_description,
             first_record, last_record
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
     """
-    print("Inserting ", len(data), " rows into the stream table.")
+
+    list_data = [(
+        row["id"],
+        row["last_updated"],
+        row["STATION"],
+        row["NAME"],
+        row["LATITUDE"],
+        row["LONGITUDE"],
+        row["LOCATION"],
+        row["FIRST_YR"],
+        row["LAST_YR"]
+    ) for row in data]
+
     with get_db() as cursor:
-        for row in data:
-            cursor.execute(query, (
-                    row['id'], row['last_updated'], row['STATION'], row['NAME'],
-                    row['LATITUDE'], row['LONGITUDE'], row['LOCATION'],
-                    row['FIRST_YR'], row['LAST_YR']
-                ))
+        cursor.executemany(query, list_data)
+
 
 def insert_water_quality_samples(data):
     query = """
         INSERT INTO water_quality_sample (
             id, last_updated, station, parameter, parameter_description, date, time,
             field_number, remark_code, result, qualifier, unit, analytical_method
-        ) VALUES (?, ?, ?, ?, ?, DATE(?), TIME(?), ?, ?, ?, ?, ?, ?)
+        ) VALUES (%s, %s, %s, %s, %s, DATE(%s), TIME(%s), %s, %s, %s, %s, %s, %s)
     """
-    print("There are ", len(data), " row of the water quality sample data.")
-    print("Inserting 2500 of them.")
-    with get_db() as cursor:
-        # for row in data:
-        for i in range (2500):
-            row = data[i]
-            cursor.execute(query, (
-                row['id'], row['last_updated'], row['\ufeffSTATION'], row['PARM'], row['PARM_DESCRIPTION'],
-                row['DATE_YYYYMMDD'], row['TIME_HH:MM'], row['FIELD_NO'], row['REMARK_CODE'],
-                row['RESULT'], row['VALUQUALIFI'], row['UNITS'], row['ANALMETHOD']
-            ))
+
+    list_data = [(
+        row['id'],
+        row['last_updated'],
+        row['\ufeffSTATION'],
+        row['PARM'],
+        row['PARM_DESCRIPTION'],
+        row['DATE_YYYYMMDD'],
+        row['TIME_HH:MM'],
+        row['FIELD_NO'],
+        row['REMARK_CODE'],
+        row['RESULT'],
+        row['VALUQUALIFI'],
+        row['UNITS'],
+        row['ANALMETHOD']
+    ) for row in data]
+
+    with get_db(False) as cursor:
+        cursor.executemany(query, list_data)
+        # print(cursor._last_executed)
 
 def calculate_contaminant_averages():
     with get_db() as cursor:
         # cursor.callproc('calculate_contaminant_averages')
         cursor.execute("CALL calculate_contaminant_averages();");
+
+def calculate_stream_parameter_averages():
+    with get_db() as cursor:
+        cursor.execute("CALL calculate_stream_parameter_averages();");
 
 def insert_data(data, endpoint):
     if endpoint == endpoints[0]: # Air Emissions By Site
@@ -203,6 +253,7 @@ if __name__ == "__main__":
     ]
 
     print("Running fetcher cron job...")
+
     for endpoint in endpoints:
         data = get_data(endpoint)
         if data:
@@ -211,3 +262,7 @@ if __name__ == "__main__":
             print("Error fetching data from: ", endpoint)
 
     calculate_contaminant_averages()
+
+    calculate_stream_parameter_averages()
+
+    print("Data insertion complete.")

@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import Map from '../components/Map.tsx';
+import Map from '../components/Map';
 
 describe('Map', () => {
 
