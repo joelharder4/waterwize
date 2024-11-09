@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS template_db.site
     sector       VARCHAR(255)    NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS template_db.site_location (
+CREATE TABLE IF NOT EXISTS template_db.site_location
+(
     address   VARCHAR(255) PRIMARY KEY NOT NULL,
     latitude  DECIMAL(11, 8)           NOT NULL,
     longitude DECIMAL(11, 8)           NOT NULL
@@ -99,22 +100,43 @@ CREATE TABLE IF NOT EXISTS template_db.contaminant
     contaminant_limit VARCHAR(255)    NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS template_db.stream_parameter
+(
+    id             INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    parameter      VARCHAR(255)    NOT NULL,
+    parameter_code VARCHAR(255)    NOT NULL,
+    unit           VARCHAR(50)     NOT NULL,
+    average        DECIMAL(20, 10) NOT NULL
+);
+
 DELIMITER //
 
 CREATE PROCEDURE template_db.calculate_contaminant_averages()
 BEGIN
     INSERT INTO contaminant (contaminant, unit, average_minimum, average_maximum, contaminant_limit)
-    SELECT
-        contaminant,
-        ex.contaminant_unit,
-        AVG(ex.quantity_minimum),
-        AVG(ex.quantity_maximum),
-        AVG(ex.contaminant_limit)
+    SELECT contaminant,
+           ex.contaminant_unit,
+           AVG(ex.quantity_minimum),
+           AVG(ex.quantity_maximum),
+           AVG(ex.contaminant_limit)
     FROM exceedance AS ex
     GROUP BY contaminant, contaminant_unit;
 END;
 
 //
 
-DELIMITER ;
+CREATE PROCEDURE template_db.calculate_stream_parameter_averages()
+BEGIN
+    INSERT INTO stream_parameter (parameter, parameter_code, unit, average)
+    SELECT wqs.parameter_description,
+           wqs.parameter,
+           wqs.unit,
+           AVG(wqs.result)
+    FROM water_quality_sample AS wqs
+    WHERE wqs.result != ''
+    GROUP BY wqs.parameter, wqs.unit;
+END;
 
+//
+
+DELIMITER ;
