@@ -34,4 +34,12 @@ public class WaterQualitySampleService {
     public WaterQualitySample getWaterQualitySampleById(int id) {
         return repository.findById(id).orElse(null); // Returns null if not found
     }
+
+    /**
+     * Retrieves the first sample with station station.
+     */
+    public WaterQualitySample getOneSampleForStation(String station) {
+        return repository.findOneSampleForStation(station);
+    }
+
 }

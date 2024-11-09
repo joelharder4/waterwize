@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Marker, Popup } from 'react-leaflet';
 import { Icon } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { getAllExceedances } from '../services/ExceedanceSercive';
+import { getAllExceedances } from '../services/ExceedanceService';
 import { Exceedance } from '../types/Exceedance';
 import { getSite } from '../services/SiteService';
 import { getSiteLocationByAddress } from '../services/SiteLocationService';
@@ -82,7 +82,7 @@ const AirQualitySourceMarkers: React.FC = () => {
                         // console.log(contaminant, ex.contaminant)
                         // console.log("site", site, "location", coords, "exceedance:", ex);
                         return (
-                            <Marker icon={new Icon({ iconUrl: "/images/pin.png", iconSize: [32, 32], iconAnchor: [16, 32] })}
+                            <Marker icon={new Icon({ iconUrl: "/images/pin_orange.png", iconSize: [32, 32], iconAnchor: [16, 32] })}
                                 position={[coords.latitude, coords.longitude]}
                                 key={ex.id}>
                                 <Popup>

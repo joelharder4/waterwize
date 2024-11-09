@@ -29,6 +29,13 @@ public class StreamService {
     }
 
     /**
+     * Retrieves a list of all stream records that have recorded samples.
+     */
+    public List<Stream> getAllStreamsWithRecordedSamples() {
+        return repository.findAllStationsWithRecords();
+    }
+
+    /**
      * Retrieves stream data for a specific site identified by its ID.
      */
     public Stream getStreamById(int id) {
