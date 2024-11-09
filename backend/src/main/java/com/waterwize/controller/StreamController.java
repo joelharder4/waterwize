@@ -32,6 +32,14 @@ public class StreamController {
     }
 
     /**
+     * Retrieves a list of all streams that have been sampled.
+     */
+    @GetMapping("/api/stream-quality-monitoring/streams/sampled")
+    public List<Stream> getAllStreamsWithRecordedSamples() {
+        return service.getAllStreamsWithRecordedSamples();
+    }
+
+    /**
      * Retrieves stream record by id.
      */
     @GetMapping("/api/stream-quality-monitoring/streams/{id}")

@@ -207,6 +207,10 @@ def calculate_contaminant_averages():
         # cursor.callproc('calculate_contaminant_averages')
         cursor.execute("CALL calculate_contaminant_averages();");
 
+def calculate_stream_parameter_averages():
+    with get_db() as cursor:
+        cursor.execute("CALL calculate_stream_parameter_averages();");
+
 def insert_data(data, endpoint):
     if endpoint == endpoints[0]: # Air Emissions By Site
         insert_air_emissions_data(data)
@@ -258,5 +262,7 @@ if __name__ == "__main__":
             print("Error fetching data from: ", endpoint)
 
     calculate_contaminant_averages()
+
+    calculate_stream_parameter_averages()
 
     print("Data insertion complete.")

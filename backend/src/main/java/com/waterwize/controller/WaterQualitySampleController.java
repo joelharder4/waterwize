@@ -38,4 +38,13 @@ public class WaterQualitySampleController {
     public WaterQualitySample getWaterQualitySampleById(@PathVariable int id) {
         return service.getWaterQualitySampleById(id);
     }
+
+    /**
+     * Retrieves one water quality sample for station station.
+     */
+    @GetMapping("/api/stream-quality/samples/sample/{station}")
+    public WaterQualitySample getOneSampleForStation(String station) {
+        return service.getOneSampleForStation(station);
+    }
+
 }
