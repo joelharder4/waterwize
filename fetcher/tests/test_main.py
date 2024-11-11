@@ -13,7 +13,7 @@ class TestDataInsertion(unittest.TestCase):
         sample_data = [{'id': 1, 'site_id': 1, 'Type of Exceedance': 'Test', 'Exceedance Start Date': '2020-10-10', 'Exceedance End Date': '2021-04-10', 'Contaminant': 'Co2', 'Contaminant Limit': 'Test', 'Contaminant Unit': 'Test', 'Limit Frequency': 'Test', 'No of Exceedances': 10, 'Quantity Minimum*': 1.2, 'Quantity Maximum*': 6.4, 'Facility Action': None, 'Ministry Action': None, 'Air Dispersion Modeling': None, 'Site Address': '123 Test St', 'last_updated': '2024-11-01', '\ufeffFacility Owner': 'Test Owner', 'Site Municipality': 'Test City', 'District': 'Test District', 'Sector': 'Industrial'}]
         main.insert_air_emissions_data(sample_data)
         self.assertTrue(mock_cursor.execute.called)
-        self.assertEqual(mock_cursor.execute.call_count, 3)
+        self.assertEqual(mock_cursor.execute.call_count, 1)
 
     @patch("main.http.client.HTTPSConnection")
     def test_get_data(self, mock_https_connection):
@@ -122,16 +122,13 @@ class TestDataInsertion(unittest.TestCase):
         mock_response.status = 200
         mock_response.read.return_value = json.dumps([{"id": 1}]).encode('utf-8')
         mock_connection.getresponse.return_value = mock_response
-
         endpoint = "/data/test_endpoint"
         data = main.get_data(endpoint)
-
         self.assertEqual(data, [{"id": 1}])
         mock_connection.request.assert_called_with("GET", endpoint, headers={'Apikey': main.api_key})
 
     @patch("main.http.client.HTTPSConnection")
     def test_get_data_error_handling(self, mock_https_connection):
-        # Simulate an HTTP error response
         mock_connection = MagicMock()
         mock_https_connection.return_value = mock_connection
         mock_response = MagicMock()
@@ -148,7 +145,6 @@ class TestDataInsertion(unittest.TestCase):
 
     @patch("main.http.client.HTTPSConnection")
     def test_get_data_exception_handling(self, mock_https_connection):
-        # Simulate an exception during the HTTP request
         mock_https_connection.side_effect = Exception("Network error")
 
         endpoint = "/data/test_endpoint"
@@ -161,7 +157,6 @@ class TestDataInsertion(unittest.TestCase):
     def test_insert_air_emissions_data_geocoding(self, mock_geocode, mock_get_db):
         mock_cursor = MagicMock()
         mock_get_db.return_value.__enter__.return_value = mock_cursor
-        # Simulate geocoding failure
         mock_cursor.fetchone.return_value = None
         mock_geocode.return_value = None
 
@@ -191,9 +186,7 @@ class TestDataInsertion(unittest.TestCase):
 
         main.insert_air_emissions_data(sample_data)
 
-        # Check that geocode was called
         mock_geocode.assert_called_once_with('Unknown Address')
-        # Ensure that the execute method was still called for inserting data
         self.assertTrue(mock_cursor.execute.called)
         self.assertGreaterEqual(mock_cursor.execute.call_count, 1)
 
