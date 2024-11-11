@@ -23,11 +23,8 @@ class TestDataInsertion(unittest.TestCase):
         mock_response.status = 200
         mock_response.read.return_value = json.dumps([{"id": 1}]).encode('utf-8')
         mock_connection.getresponse.return_value = mock_response
-
         endpoint = "/data/test_endpoint"
         data = main.get_data(endpoint)
-
-
         self.assertEqual(data, [{"id": 1}])
         mock_connection.request.assert_called_with("GET", endpoint, headers={'Apikey': main.api_key})
 
@@ -55,8 +52,8 @@ class TestDataInsertion(unittest.TestCase):
             'Regulation': 'Reg1'
         }]
         main.insert_wastewater_data(sample_data)
-        # self.assertTrue(mock_cursor.execute.called)
-        self.assertEqual(mock_cursor.execute.call_count, 1)
+        self.assertTrue(mock_cursor.executemany.called)
+        self.assertEqual(mock_cursor.executemany.call_count, 1)
 
 
     @patch("main.get_db")
@@ -81,8 +78,8 @@ class TestDataInsertion(unittest.TestCase):
         }]
 
         main.insert_water_quality_samples(sample_data)
-        # self.assertTrue(mock_cursor.execute.called)
-        self.assertEqual(mock_cursor.execute.call_count, 1)
+        self.assertTrue(mock_cursor.executemany.called)
+        self.assertEqual(mock_cursor.executemany.call_count, 1)
 
     @patch("main.get_db")
     def test_insert_stream_monitoring_data(self, mock_get_db):
@@ -102,8 +99,8 @@ class TestDataInsertion(unittest.TestCase):
         }]
 
         main.insert_stream_monitoring_data(sample_data)
-        # self.assertTrue(mock_cursor.execute.called)
-        self.assertEqual(mock_cursor.execute.call_count, 1)
+        self.assertTrue(mock_cursor.executemany.called)
+        self.assertEqual(mock_cursor.executemany.call_count, 1)
 
     @patch("main.get_db")
     def test_calculate_contaminant_averages(self, mock_get_db):
