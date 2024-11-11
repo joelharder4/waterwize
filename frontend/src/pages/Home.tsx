@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import ChevronDown from "../components/ChevronDown";
 import TimePeriodSelector from "../components/TimePeriodSelector";
 import Map from "../components/Map";
+import ContaminantBarChart from "../components/ContaminantBarChart";
 
 const Home: React.FC = () => {
     const mapRef = useRef<HTMLDivElement>(null);
@@ -33,7 +34,7 @@ const Home: React.FC = () => {
                     justifyContent: "center",
                     gap: "20px"
                 }}>
-                    <img src="/images/logo.png" alt="WaterWize Logo" style={{width: "128px", height: "128px"}}/>
+                    <img src="/images/logo.png" alt="WaterWize Logo" style={{ width: "128px", height: "128px" }} />
                     <h1 style={{
                         fontSize: "128px",
                         fontFamily: "Lato, sans-serif",
@@ -55,8 +56,8 @@ const Home: React.FC = () => {
                     Water quality is a serious concern. We provide a simple, intuitive way for anyone to view the correlation between Industrial wastewater, air pollution and water quality.
                 </p>
 
-                <div style={{ bottom: "15px", position: "absolute", width: "100%"}}>
-                    <div 
+                <div style={{ bottom: "15px", position: "absolute", width: "100%" }}>
+                    <div
                         onClick={scrollToMap}
                         role="button"
                         style={{
@@ -77,16 +78,16 @@ const Home: React.FC = () => {
                         }}>
                             Scroll down
                         </p>
-                        <div style={{marginLeft: "auto", marginRight: "auto"}}>
-                            <ChevronDown color="grey"/>
+                        <div style={{ marginLeft: "auto", marginRight: "auto" }}>
+                            <ChevronDown color="grey" />
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div style={{width: "full", minHeight: "95vh"}}>
-                <h1 
-                    ref={mapRef} 
+            <div style={{ width: "full", minHeight: "95vh" }}>
+                <h1
+                    ref={mapRef}
                     style={{
                         textAlign: "center",
                         marginTop: "7vh",
@@ -109,9 +110,10 @@ const Home: React.FC = () => {
                     marginBottom: "5vh",
                     boxShadow: "0 0 10px 4px #D0E3FF",
                 }}>
-                    <Map/>
+                    <Map />
                 </div>
-                    <TimePeriodSelector/>
+                <TimePeriodSelector />
+                <ContaminantBarChart />
             </div>
         </div>
     );

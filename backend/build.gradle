@@ -61,3 +61,11 @@ sonar {
    property "sonar.java.binaries", "build/classes/java/main"
  }
 }
+
+tasks.withType(Test) { 
+  testLogging {
+    exceptionFormat "full"
+    events "started", "skipped", "passed", "failed"
+    showStandardStreams true
+  }
+}

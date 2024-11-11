@@ -55,16 +55,9 @@ export default memo(function WaterWizeMap() {
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
 
-                {/* {
-                    popups.map((popup, i) =>
-                        <Marker icon={new Icon({ iconUrl: "/images/pin.png", iconSize: [32, 32], iconAnchor: [16, 32] })} position={popup} key={i}>
-                            <Popup>
-                                Customizable.
-                            </Popup>
-                        </Marker>
-                    )} */}
                 <StreamSourceMarkers />
                 <AirQualitySourceMarkers />
+
             </MapContainer>
         </section>
     );

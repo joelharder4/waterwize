@@ -42,3 +42,26 @@ export const getWaterQualitySample = async (
     throw error;
   }
 };
+
+// get a WaterQualitySample for a station
+export const getWaterQualitySampleForStation = async (
+    station: string
+): Promise<WaterQualitySample> => {
+  const endpoint = `${API_URL}/sample`
+  console.log(
+      `Fetching one WaterQualitySample with station ${station} from:`,
+      `${endpoint}/${station}`
+  ); // Log the full endpoint
+  try {
+    const response = await fetch(`${endpoint}/${station}`);
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error fetching WaterQualitySample:", error);
+    throw error;
+  }
+
+};
