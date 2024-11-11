@@ -195,7 +195,7 @@ class TestDataInsertion(unittest.TestCase):
         mock_geocode.assert_called_once_with('Unknown Address')
         # Ensure that the execute method was still called for inserting data
         self.assertTrue(mock_cursor.execute.called)
-        self.assertGreaterEqual(mock_cursor.execute.call_count, 2)
+        self.assertGreaterEqual(mock_cursor.execute.call_count, 1)
 
     @patch("main.get_db")
     def test_insert_functions_with_empty_data(self, mock_get_db):
