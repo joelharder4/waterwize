@@ -55,7 +55,7 @@ class TestDataInsertion(unittest.TestCase):
             'Regulation': 'Reg1'
         }]
         main.insert_wastewater_data(sample_data)
-        self.assertTrue(mock_cursor.execute.called)
+        # self.assertTrue(mock_cursor.execute.called)
         self.assertEqual(mock_cursor.execute.call_count, 1)
 
 
@@ -81,7 +81,7 @@ class TestDataInsertion(unittest.TestCase):
         }]
 
         main.insert_water_quality_samples(sample_data)
-        self.assertTrue(mock_cursor.execute.called)
+        # self.assertTrue(mock_cursor.execute.called)
         self.assertEqual(mock_cursor.execute.call_count, 1)
 
     @patch("main.get_db")
@@ -102,7 +102,7 @@ class TestDataInsertion(unittest.TestCase):
         }]
 
         main.insert_stream_monitoring_data(sample_data)
-        self.assertTrue(mock_cursor.execute.called)
+        # self.assertTrue(mock_cursor.execute.called)
         self.assertEqual(mock_cursor.execute.call_count, 1)
 
     @patch("main.get_db")
