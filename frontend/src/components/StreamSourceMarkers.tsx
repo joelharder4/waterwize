@@ -136,7 +136,7 @@ const StreamSourceMarkers: React.FC = () => {
             }
             //if (!loadingStream && !loadingSamples && streamData.length > 0) {
             if (!loadingStream && streamData.length > 0) {
-                const marks = await Promise.all(streamData.map((stream, i) => {
+                const marks = await Promise.all(streamData.map((stream) => {
                     try {
 
                         // Fetch a sample taken from this stream
@@ -146,7 +146,7 @@ const StreamSourceMarkers: React.FC = () => {
                         return (
                             <Marker icon={new Icon({iconUrl: "/images/pin.png", iconSize: [32, 32], iconAnchor: [16, 32]})}
                                     position={[stream.latitude, stream.longitude]}
-                                    key={i}>
+                                    key={stream.id}>
                                 <Popup>
                                     <b>Stream:</b> {stream.name}
                                     <br/>
