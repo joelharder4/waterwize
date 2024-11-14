@@ -19,16 +19,16 @@ config = {
 
 # resusable context manager for the database connection and cursor
 @contextmanager
-def get_db(autoCommit=True):
+def get_db(auto_commit=True):
     connection = None
     cursor = None
-    triesRemaining = 3
-    while triesRemaining > 0 and not connection:
+    tries_remaining = 3
+    while tries_remaining > 0 and not connection:
         try:
-            connection = mysql.connector.connect(**config, autocommit=autoCommit)
+            connection = mysql.connector.connect(**config, autocommit=auto_commit)
         except mysql.connector.Error as e:
-            triesRemaining -= 1
-            print(f"Failed to connect to the database. {triesRemaining} tries remaining... \n{e}")
+            tries_remaining -= 1
+            print(f"Failed to connect to the database. {tries_remaining} tries remaining... \n{e}")
             sleep(5)
     
     if not connection:

@@ -71,12 +71,12 @@ def geocode(address: str) -> Location | None:
 
 # Testing purposes only
 if __name__ == "__main__":
+    # '177 Tie Rd Tiverton', # 177 Tie Rd, ON
+    # '2330 Haldimand Road 3 Nanticoke', # 2330 Haldimand Road 3, ON
+    # '1701 Elm Street Unit 1', # 1701 Elm Street, ON
+    # '1701 Elm Street Unit 2', # 1701 Elm Street, ON
+    # '3 and 4 - 95 Deerhurst Dr', # 95 Deerhurst Dr, ON
     test_addresses = [
-        # '177 Tie Rd Tiverton', # 177 Tie Rd, ON
-        # '2330 Haldimand Road 3 Nanticoke', # 2330 Haldimand Road 3, ON
-        # '1701 Elm Street Unit 1', # 1701 Elm Street, ON
-        # '1701 Elm Street Unit 2', # 1701 Elm Street, ON
-        # '3 and 4 - 95 Deerhurst Dr', # 95 Deerhurst Dr, ON
         '5830 Dixie Rd N',
         '1801 Hopkins St S',
     ]
