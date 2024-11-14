@@ -56,7 +56,7 @@ def geocode(address: str) -> Location | None:
     address = format_address(address)
     result = requests.get(url, params={'q': address.lower(), 'format': 'json', 'accept-language': 'en', 'limit': '1'}, headers=headers)
     
-    if result is None or not result.ok:
+    if not result.ok:
         return None
     
     try:
