@@ -57,31 +57,27 @@ const Home: React.FC = () => {
                 </p>
 
                 <div style={{ bottom: "15px", position: "absolute", width: "100%" }}>
-                    <div
+                    <button
                         onClick={scrollToMap}
-                        role="button"
                         style={{
                             flexDirection: "column",
                             display: "flex",
                             justifySelf: "center",
                             width: "fit-content",
                             marginLeft: "auto",
-                            marginRight: "auto"
-                        }}
-                    >
-                        <p style={{
+                            marginRight: "auto",
                             fontSize: "14px",
                             fontFamily: "merriweather-sans, sans-serif",
                             textAlign: "center",
                             marginBottom: "0",
-                            color: "grey"
-                        }}>
-                            Scroll down
-                        </p>
+                            color: "grey",
+                        }}
+                    >
+                        Scroll down
                         <div style={{ marginLeft: "auto", marginRight: "auto" }}>
                             <ChevronDown color="grey" />
                         </div>
-                    </div>
+                    </button>
                 </div>
             </div>
 
