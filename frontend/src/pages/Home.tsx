@@ -2,7 +2,7 @@ import React, { useRef } from "react";
 import ChevronDown from "../components/ChevronDown";
 import TimePeriodSelector from "../components/TimePeriodSelector";
 import Map from "../components/Map";
-import ContaminantBarChart from "../components/ContaminantBarChart";
+import { Link } from "react-router-dom";
 
 const Home: React.FC = () => {
     const mapRef = useRef<HTMLDivElement>(null);
@@ -57,31 +57,27 @@ const Home: React.FC = () => {
                 </p>
 
                 <div style={{ bottom: "15px", position: "absolute", width: "100%" }}>
-                    <div
+                    <button
                         onClick={scrollToMap}
-                        role="button"
                         style={{
                             flexDirection: "column",
                             display: "flex",
                             justifySelf: "center",
                             width: "fit-content",
                             marginLeft: "auto",
-                            marginRight: "auto"
-                        }}
-                    >
-                        <p style={{
+                            marginRight: "auto",
                             fontSize: "14px",
                             fontFamily: "merriweather-sans, sans-serif",
                             textAlign: "center",
                             marginBottom: "0",
-                            color: "grey"
-                        }}>
-                            Scroll down
-                        </p>
+                            color: "grey",
+                        }}
+                    >
+                        Scroll down
                         <div style={{ marginLeft: "auto", marginRight: "auto" }}>
                             <ChevronDown color="grey" />
                         </div>
-                    </div>
+                    </button>
                 </div>
             </div>
 
@@ -113,7 +109,24 @@ const Home: React.FC = () => {
                     <Map />
                 </div>
                 <TimePeriodSelector />
-                <ContaminantBarChart />
+                <div style={{ textAlign: "center", marginTop: "20px" }}>
+                    <Link to="/graphs">
+                        <button
+                            style={{
+                                backgroundColor: "#4CAF50",
+                                color: "white",
+                                fontSize: "16px",
+                                padding: "10px 20px",
+                                border: "none",
+                                cursor: "pointer",
+                                borderRadius: "5px",
+                                marginBottom: "5vh",
+                            }}
+                        >
+                            View Graphs
+                        </button>
+                    </Link>
+                </div>
             </div>
         </div>
     );
