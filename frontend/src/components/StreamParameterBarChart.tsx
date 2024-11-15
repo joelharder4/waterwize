@@ -18,7 +18,9 @@ const StreamParameterBarChart: React.FC = () => {
 
 	useEffect(() => {
 		const fetchData = async () => {
-			if (dataFetchedRef.current) return; // not fetching data if already fetched
+			if (dataFetchedRef.current) {
+				return; // not fetching data if already fetched
+			}
 			dataFetchedRef.current = true;
 			try {
 				const data = await getAllStreamParameters();
