@@ -2,12 +2,17 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import Home from '../pages/Home';
+import { BrowserRouter as Router } from 'react-router-dom';
 
 describe('Home Page', () => {
 
     test('renders Home component without crashing', () => {
-        render(<Home />);
-        
+        render(
+            <Router>
+                <Home />
+            </Router>
+        );
+
         expect(screen.getByText(/WaterWize/i)).toBeInTheDocument();
         expect(screen.getByText(/Water quality is a serious concern/i)).toBeInTheDocument();
         expect(screen.getByText(/We provide a simple, intuitive way for anyone to view the correlation/i)).toBeInTheDocument();
@@ -20,7 +25,11 @@ describe('Home Page', () => {
     });
 
     test('scrolls to map section when "Scroll down" button is clicked', () => {
-        render(<Home />);
+        render(
+            <Router>
+                <Home />
+            </Router>
+        );
 
         // mock the scrollIntoView function
         window.HTMLElement.prototype.scrollIntoView = jest.fn();
