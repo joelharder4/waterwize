@@ -1,5 +1,6 @@
 import React from "react";
 import ContaminantBarChart from "../components/ContaminantBarChart";
+import StreamParameterBarChart from "../components/StreamParameterBarChart";
 
 const Graphs: React.FC = () => {
 	return (
@@ -18,6 +19,7 @@ const Graphs: React.FC = () => {
 				Graphs
 			</h1>
 			<ContaminantBarChart />
+			<StreamParameterBarChart />
 		</div>
 	);
 };
