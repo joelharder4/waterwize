@@ -26,10 +26,12 @@ dependencies {
     runtimeOnly 'mysql:mysql-connector-java:8.0.11'
     runtimeOnly 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
 
-   testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.mockito:mockito-core:3.11.2' // Adding Mockito dependency for testing
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.1' // Adding JUnit 5 dependency for testing
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.1' // Adding JUnit 5 engine for testing
+    testRuntimeOnly 'com.h2database:h2'
+    testImplementation 'org.hamcrest:hamcrest:3.0' // Assertions
 }
 
 test {
