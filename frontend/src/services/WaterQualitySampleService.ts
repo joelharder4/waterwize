@@ -48,10 +48,6 @@ export const getWaterQualitySampleForStation = async (
     station: string
 ): Promise<WaterQualitySample> => {
   const endpoint = `${API_URL}/sample`
-  console.log(
-      `Fetching one WaterQualitySample with station ${station} from:`,
-      `${endpoint}/${station}`
-  ); // Log the full endpoint
   try {
     const response = await fetch(`${endpoint}/${station}`);
     if (!response.ok) {
