@@ -43,7 +43,7 @@ public class WaterQualitySampleController {
      * Retrieves one water quality sample for station station.
      */
     @GetMapping("/api/stream-quality/samples/sample/{station}")
-    public WaterQualitySample getOneSampleForStation(String station) {
+    public WaterQualitySample getOneSampleForStation(@PathVariable String station) {
         return service.getOneSampleForStation(station);
     }
 

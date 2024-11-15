@@ -22,7 +22,7 @@ export const getAllSites = async (): Promise<Site[]> => {
 
 // get a site by id
 export const getSite = async (id: number): Promise<Site> => {
-  console.log(`Fetching site with id ${id} from:`, `${API_URL}/${id}`); // Log the full endpoint
+  //console.log(`Fetching site with id ${id} from:`, `${API_URL}/${id}`); // Log the full endpoint
   try {
     const response = await fetch(`${API_URL}/${id}`);
     if (!response.ok) {

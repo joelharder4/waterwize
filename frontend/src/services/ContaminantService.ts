@@ -38,8 +38,8 @@ export const getContaminatById = async (id: number): Promise<Contaminants> => {
 
 
 // get Contaminants by name (can return multiple)
-export const getContaminatByName = async (name: string): Promise<Contaminants[]> => {
-    console.log(`Fetching Contaminants with name ${name} from:`, `${API_URL}/name/${name}`); // Log the full endpoint
+export const getContaminantByName = async (name: string): Promise<Contaminants[]> => {
+    //console.log(`Fetching Contaminants with name ${name} from:`, `${API_URL}/name/${name}`); // Log the full endpoint
     try {
       const response = await fetch(`${API_URL}/name/${name}`);
       if (!response.ok) {
