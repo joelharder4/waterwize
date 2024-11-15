@@ -13,7 +13,6 @@ import java.util.Date;
 @Table(name = "exceedance")
 public class Exceedance {
 
-
     @Id
     private int id;
 
