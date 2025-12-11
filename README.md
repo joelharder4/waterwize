@@ -1,4 +1,4 @@
-*This project was developed for CIS*3750 Software Development*
+*This project was developed for CIS*3750 Software Development in Fall 2024*
 
 # WaterWize
 
