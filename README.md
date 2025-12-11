@@ -1,3 +1,5 @@
+*This project was developed for CIS*3750 Software Development*
+
 # WaterWize
 
 ### Product Pitch
