@@ -46,4 +46,4 @@ We know that pollutants create a constant impact on bodies of water.
       </ul>
 
 ## Wiki
-See the Our team wiki [here](https://gitlab.socs.uoguelph.ca/groups/cis3760f24/aquametric/-/wikis/home) for documentation and related materials.
+See the Our team wiki [here](https://github.com/joelharder4/waterwize/wiki) for documentation and related materials.
